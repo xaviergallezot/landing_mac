@@ -431,5 +431,20 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   `/stages/` identique.
 - Retour arrière : `git revert` du commit, puis `python3 build.py`.
 
+### 2026-12-02 — [COURS-001]
+
+- Demande de l'équipe : retirer Screenwriting in English du formulaire de réservation des cours d'essai.
+  Le cours n'a pas été ouvert cette année.
+- Fichiers et modifications :
+  - `pages/cours-essai.html` : carte et case du formulaire retirées ; le groupe s'appelle maintenant
+    « Jouer en anglais ».
+  - `pages/inscription.html` : carte et case du formulaire retirées.
+  - `pages/tarifs.html` : carte retirée.
+  - `static/llms.txt` : mentions retirées.
+- Non modifié : le PDF officiel du planning hebdomadaire (`uploads/planning-hebdomadaire.pdf`).
+- Tests (Playwright) : plus aucune mention sur les trois pages ; aucune erreur JS ; envoi simulé du formulaire
+  de cours d'essai réussi.
+- Retour arrière : `git revert` du commit, puis `python3 build.py`.
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.

@@ -90,7 +90,7 @@ signalée avant usage.
 | Acting Amateur | atelier hebdomadaire loisir, mercredi 19h30–22h30, dès 140 € / mois | Page tarifs ; Planning officiel 2026-2027 V3 (PDF du 2026-10-31) | Vérifié |
 | Improvisation | atelier à l'unité, vendredi 10h–13h, tous niveaux | Pages tarifs, inscription ; Planning officiel 2026-2027 V3 (PDF transmis par le propriétaire le 2026-10-31, publié sur /uploads/planning-hebdomadaire.pdf) | Vérifié (horaire) / À confirmer (prix) |
 | Acting in English | scènes jouées intégralement en anglais, vendredi 15h–18h | Page cours-essai ; Planning officiel 2026-2027 V3 (PDF transmis par le propriétaire le 2026-10-31, publié sur /uploads/planning-hebdomadaire.pdf) | Vérifié (jour, horaire) / À confirmer (prix) |
-| Screenwriting in English | atelier à l'unité, jeudi 19h30–22h30 | Page inscription ; Planning officiel 2026-2027 V3 (PDF du 2026-10-31) | Vérifié (horaire) / À confirmer (prix) |
+| Screenwriting in English | **Non ouvert en 2026-2027** (équipe, message relayé par le propriétaire le 2026-12-02) ; retiré des formulaires et des listes du site. Figurait au planning V3 le jeudi 19h30–22h30 | Équipe pédagogique, 2026-12-02 | Vérifié |
 | Marché Professionnel & Stratégie de carrière | 18 sessions : 9 avec intervenants extérieurs, 9 de stratégie de carrière avec David, fondateur du Method Acting Center ; à l'année ou à la session | Page inscription | À confirmer (prix) |
 
 ### Stages
