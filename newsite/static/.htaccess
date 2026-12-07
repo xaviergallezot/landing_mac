@@ -41,7 +41,8 @@ LimitRequestBody 10485760
 
   #    Exceptions : /jpo.html et /stages.html sont des pages du site, les dossiers /jpo/ et /stages/
   #    sont des landings. On ne retire pas le .html, sinon Apache servirait le dossier.
-  RewriteCond %{THE_REQUEST} \s/+(jpo|stages)\.html[\s?] [NC]
+  #    Le fichier de validation Google Search Console (google….html) doit aussi être servi sans redirection.
+  RewriteCond %{THE_REQUEST} \s/+(jpo|stages|google[0-9a-f]+)\.html[\s?] [NC]
   RewriteRule ^ - [L]
 
   #    /page.html  ->  /page  (redirection visible)

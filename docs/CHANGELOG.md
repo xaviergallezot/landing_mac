@@ -446,5 +446,21 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   de cours d'essai réussi.
 - Retour arrière : `git revert` du commit, puis `python3 build.py`.
 
+### 2026-12-07 — [GSC-001]
+
+- Fichier de validation Google Search Console `google91aae243349eb14e.html`, transmis par le propriétaire.
+- Le fichier est ajouté dans `newsite/static/`, d'où il est copié à la racine de `dist/`. Le site ne peut donc pas
+  perdre la validation lors d'un déploiement.
+- `.htaccess` : le fichier est ajouté aux exceptions de la règle qui retire le « .html ». Sans cela,
+  `/google91aae243349eb14e.html` aurait été redirigé (301) vers `/google91aae243349eb14e`, ce que la vérification
+  Google peut refuser.
+- Contexte : alerte Search Console du 2026-12-07, « Autre page avec balise canonique correcte ».
+  - C'est un motif informatif : Google a trouvé des URL en double qui désignent correctement leur page
+    principale par une balise canonique.
+  - Doublons attendus sur le site : `/tarifs/` (canonique `/tarifs`), les URL à paramètres `?stage=…` et
+    `?programme=…`, les variantes en `.html`.
+  - Aucune correction n'est nécessaire tant que la liste des URL du rapport ne contient que ces doublons.
+- Retour arrière : `git revert` du commit, puis `python3 build.py`.
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.
