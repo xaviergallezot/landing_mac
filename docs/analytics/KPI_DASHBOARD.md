@@ -19,12 +19,14 @@ déclaratif ou comptage manuel ; **D** = non mesurable aujourd'hui.
 
 ## SEO
 
+Baseline Search Console : `GSC_2026-12-07.md` (export du propriétaire, 3 derniers mois, tous pays).
+
 | KPI | Baseline | Actuel | Période | Source | Formule | Dénominateur / unité | Objectif | Qualité |
 |---|---|---|---|---|---|---|---|---|
-| Clics organiques | À mesurer | — | — | Search Console → Performances (Web) | Somme des clics sur la période, filtre pays = France | Par 28 jours ; ventiler par page et par requête | À définir | A (données SC lissées, requêtes anonymisées partiellement) |
-| Impressions organiques | À mesurer | — | — | Search Console | Somme des impressions | Par 28 jours | À définir | A |
-| CTR organique | À mesurer | — | — | Search Console | clics ÷ impressions × 100 | Impressions de la même période et du même filtre | À définir | A (dépend de la position : lire avec elle) |
-| Position moyenne | À mesurer | — | — | Search Console | Moyenne pondérée fournie par SC | Impressions ; à lire par requête cible, pas globalement | À définir | B (moyenne trompeuse si le mix de requêtes change) |
+| Clics organiques | 1 044 (dont ≈ 80 % marque sur requêtes listées) | — | 2026-09-06 → 2026-12-05 | Search Console → Performances (Web) | Somme des clics sur la période, filtre pays = France | Par 28 jours ; ventiler par page et par requête | À définir | A (données SC lissées, requêtes anonymisées partiellement) |
+| Impressions organiques | 28 033 | — | 2026-09-06 → 2026-12-05 | Search Console | Somme des impressions | Par 28 jours | À définir | A |
+| CTR organique | 3,7 % | — | 2026-09-06 → 2026-12-05 | Search Console | clics ÷ impressions × 100 | Impressions de la même période et du même filtre | À définir | A (dépend de la position : lire avec elle) |
+| Position moyenne | ≈ 7,6 | — | 2026-09-06 → 2026-12-05 | Search Console | Moyenne pondérée fournie par SC | Impressions ; à lire par requête cible, pas globalement | À définir | B (moyenne trompeuse si le mix de requêtes change) |
 | Pages indexées | À mesurer | — | — | Search Console → Pages ; `site:methodacting.fr` en contrôle | Nombre d'URLs « Indexées » ; cible = 10 URLs du sitemap + 3 landings | Sur les 10 URLs du sitemap (`newsite/dist/sitemap.xml`) | 10 / 10 indexées ; 0 ancienne URL indexée | A |
 | Requêtes pertinentes | À mesurer | — | — | Search Console | Nombre de requêtes avec impressions > 0 appartenant à la liste d'intentions (CLAUDE.md § 1 : Stanislavski Paris, école acting, jeu face caméra, prix formation acting, acting + scénario + réalisation, stage acting débutant, Method Acting Center) | Liste de requêtes cibles maintenue par content-strategist | À définir | B (liste à constituer ; SC masque les requêtes rares) |
 | Erreurs techniques | À mesurer | — | — | Search Console → Pages / Paramètres ; checklist locale | Nombre d'URLs en 404, soft 404, redirection, « explorée non indexée », erreurs JSON-LD | URLs explorées | 0 sur les URLs du sitemap | A (SC) / C (contrôle local `QA_CHECKLIST.md`) |
