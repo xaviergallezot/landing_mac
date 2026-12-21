@@ -311,7 +311,7 @@ table.grid-table{ width:100%; border-collapse:collapse; min-width:560px; }
 /* ===== Footer ===== */
 .site-footer{ background:var(--ink2); color:var(--ondark); padding:64px 0 32px; }
 .footer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:36px; }
-.site-footer h4{ font-size:16px; letter-spacing:1px; margin-bottom:16px; }
+.site-footer h4, .site-footer .footer-h{ font-size:16px; letter-spacing:1px; margin-bottom:16px; }
 .site-footer a{ color:var(--ondark-muted); display:block; padding:5px 0; font-size:15px; }
 .site-footer a:hover{ color:#fff; }
 .footer-brand p{ color:var(--ondark-muted); font-size:15px; line-height:1.7; margin-top:12px; max-width:34ch; }
@@ -575,6 +575,24 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .price-lines{ margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
 .price-lines div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
 .price-lines dt{ color:var(--onlight); }
+.btn-lg{ padding:21px 38px; font-size:16px; }
+.text-link{ display:inline-block; font-size:15px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.text-link:hover{ color:var(--red); }
+.crumbs{ display:flex; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--muted); margin-bottom:18px; }
+.crumbs a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.jpc-deal{ display:flex; flex-direction:column; gap:14px; background:var(--darkcard); border:1px solid rgba(224,38,31,.6); border-radius:var(--radius); padding:clamp(28px,4vw,44px); }
+.jpc-deal-num{ font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(56px,8vw,104px); line-height:.95; color:var(--red); }
+.jpc-deal p{ color:var(--ondark-muted); font-size:16px; line-height:1.7; margin-top:12px; }
+.jpc-steps{ max-width:62ch; }
+.jpc-strip{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 26px; font-size:16px; color:var(--onlight); }
+.jpc-strip a{ text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+.sticky-cta{ display:none; }
+@media (max-width:760px){
+  .sticky-cta{ position:fixed; left:12px; right:12px; bottom:12px; z-index:90; display:flex; transform:translateY(140%); transition:transform .25s ease; }
+  .sticky-cta.show{ transform:none; }
+  .sticky-cta .btn{ width:100%; padding:16px 18px; font-size:14px; letter-spacing:1.5px; box-shadow:0 14px 30px rgba(20,18,15,.3); }
+  .btn-lg{ width:100%; padding:18px 20px; }
+}
 .price-lines dd{ margin:0; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.5px; color:var(--ink); white-space:nowrap; }
 /* à la carte (fond sombre) */
 .carte{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px; }
@@ -613,6 +631,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/contact#webpage","url":"https://www.methodacting.fr/contact","name":"Contact — Method Acting Center Paris","description":"Une question sur nos formations Acteur, Scénariste ou Réalisateur ? Écrivez-nous, on vous répond sous 48h.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg"}]}</script>
+<style>:where(img[width][height]){height:auto}</style>
 </head>
 <body>
 <div class="topbar">
@@ -635,6 +654,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <a class="navlink" href="jpo.html">Portes Ouvertes</a>
         <a class="navlink" href="tarifs.html">Tarifs</a>
         <a class="navlink" href="planning.html">Planning</a>
+        <a class="navlink" href="justplaycasting.html">JustPlayCasting</a>
       </div>
       <div class="nav-cta">
         <a class="btn btn-red" href="inscription.html">S&rsquo;inscrire</a>
@@ -659,7 +679,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
   <div class="container split" style="align-items:start">
     <div data-reveal class="stack gap-m">
       <div>
-        <h3 class="h-sm">Nous joindre</h3>
+        <h2 class="h-sm">Nous joindre</h2>
         <ul class="checklist mt-m">
           <li><strong>Email</strong> — <a href="mailto:contact@methodacting.fr">contact@methodacting.fr</a></li>
           <li><strong>Téléphone</strong> — <a href="tel:+33607414125">+33 6 07 41 41 25</a></li>
@@ -669,7 +689,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         </ul>
       </div>
       <div class="card" style="padding:26px 28px">
-        <h4 class="h-sm">Envie de tester d&rsquo;abord&nbsp;?</h4>
+        <h3 class="h-sm">Envie de tester d&rsquo;abord&nbsp;?</h3>
         <p class="mt-s" style="color:var(--muted)">Vivez un vrai atelier lors d&rsquo;une Journée Portes Ouvertes, gratuitement.</p>
         <div class="btn-row mt-m"><a class="btn btn-red" href="jpo.html">Réserver ma place</a></div>
       </div>
@@ -747,22 +767,23 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <p>École d&rsquo;acteurs, de scénaristes et de réalisateurs à Paris. La Méthode (Stanislavski / Actors Studio), depuis 1999.</p>
       </div>
       <div>
-        <h4>Formations</h4>
+        <h2 class="footer-h">Formations</h2>
         <a href="acting.html">Acting &mdash; devenir acteur</a>
         <a href="scenario-real.html">Scénario &middot; Réalisation</a>
         <a href="stages.html">Stages</a>
         <a href="tarifs.html">Tarifs</a>
       </div>
       <div>
-        <h4>Commencer</h4>
+        <h2 class="footer-h">Commencer</h2>
         <a href="cours-essai.html">Cours d&rsquo;essai gratuit</a>
         <a href="jpo.html">Journées Portes Ouvertes</a>
         <a href="inscription.html">Demande d&rsquo;inscription</a>
         <a href="planning.html">Planning</a>
         <a href="contact.html">Contact</a>
+        <a href="justplaycasting.html">JustPlayCasting &middot; 1 mois offert</a>
       </div>
       <div>
-        <h4>Nous contacter</h4>
+        <h2 class="footer-h">Nous contacter</h2>
         <a href="mailto:contact@methodacting.fr">contact@methodacting.fr</a>
         <a href="tel:+33607414125">+33 6 07 41 41 25</a>
         <a href="https://wa.me/qr/TPPR3BYKF55FD1" target="_blank" rel="noopener">WhatsApp</a>
@@ -771,7 +792,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <a href="https://www.facebook.com/MethodActingCenter" target="_blank" rel="noopener">Facebook</a>
       </div>
       <div>
-        <h4>Nous trouver</h4>
+        <h2 class="footer-h">Nous trouver</h2>
         <a href="https://maps.app.goo.gl/g2R9hy4GzSkP9gU17" target="_blank" rel="noopener" style="line-height:1.6">93, avenue d&rsquo;Italie<br>75013 Paris</a>
         <span style="color:#B7B0A6; font-size:14px; display:block; padding:6px 0 0; line-height:1.6">Métro&nbsp;: M7 Maison Blanche &middot; M5 Place d&rsquo;Italie</span>
       </div>
@@ -1104,6 +1125,24 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     validate:function(field,checked){ return (checked("programme").length||checked("option").length) ? "" : "Cochez au moins un programme ou un cours ponctuel avant d’envoyer."; },
     fields:[["Programmes",function(f,c){ return joinList(c("programme").map(function(v){ if(/Scénario/.test(v)) return v+" — "+f("scenario_annee"); if(/Acting/.test(v)) return v+" — "+f("acting_annee"); return v; })); }],["Cours ponctuels",function(f,c){return joinList(c("option"));}],["Rentrée souhaitée","rentree"],["Créneaux préférés","creneau"],["Prénom","prenom"],["Nom","nom"],["Email","email"],["Téléphone","telephone"],["Message","message"],["Comment nous a connus","source"]]
   });
+  /* ---- suivi des clics sur les CTA marqués data-track (aucun outil de mesure n'est installé :
+     l'événement est prêt pour Google Tag Manager / gtag dès qu'une balise sera ajoutée) ---- */
+  document.addEventListener("click",function(e){
+    var el=e.target.closest&&e.target.closest("[data-track]"); if(!el) return;
+    var data={event:"cta_click", cta_id:el.getAttribute("data-track"), cta_text:(el.textContent||"").trim(), page_path:location.pathname};
+    try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push(data); if(typeof window.gtag==="function"){ window.gtag("event","cta_click",{cta_id:data.cta_id, cta_text:data.cta_text, page_path:data.page_path}); } }catch(err){}
+  });
+
+  /* ---- bouton collant mobile (page JustPlayCasting) : visible quand aucun autre CTA n'est à l'écran ---- */
+  (function(){
+    var bar=document.getElementById("sticky-cta"); if(!bar || !("IntersectionObserver" in window)) return;
+    var watched=[].slice.call(document.querySelectorAll("[data-sticky-watch], .site-footer")), visible=new Set();
+    var link=bar.querySelector("a");
+    function update(){ var show=visible.size===0 && window.scrollY>200; bar.classList.toggle("show",show); bar.setAttribute("aria-hidden",show?"false":"true"); if(link) link.tabIndex=show?0:-1; }
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting) visible.add(en.target); else visible.delete(en.target); }); update(); });
+    watched.forEach(function(w){ io.observe(w); });
+    window.addEventListener("scroll",update,{passive:true});
+  })();
 })();
 
 </script>

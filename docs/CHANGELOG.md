@@ -462,5 +462,46 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   - Aucune correction n'est nécessaire tant que la liste des URL du rapport ne contient que ces doublons.
 - Retour arrière : `git revert` du commit, puis `python3 build.py`.
 
+### 2026-12-21 — [RENTREE-2027-001]
+
+- Source : brief de Rami Ghorra « Rentrée décalée 2026/2027 » (deadline 21/12), relayé par le propriétaire.
+- Accueil (`pages/index.html`) : 3 boutons dans l'ordre Rentrée de janvier → `inscription.html#rentree-decalee`,
+  Stage intensif d'hiver → `stages.html#prochainement`, Réserver un cours d'essai gratuit ; bandeau JustPlayCasting.
+- Inscription : bloc « Rentrée décalée » en haut de page.
+  - Acting : stage d'hiver, ateliers hebdomadaires, stage de rattrapage ; détail du tarif (2 880 €).
+  - Scénario : intégration et 20 h de rattrapage en visio avec David ; détail du tarif (2 650 €).
+  - Objections : stages ouverts à tous et sans engagement ; dates indisponibles ; paiement échelonné.
+  - Nouvelles classes : `.rentree-steps`, `.price-lines`, `.tag--blue`.
+- Stages : « Stage intensif d'hiver, 2e week-end » renommé partout en « Stage intensif de rattrapage » ; les deux
+  stages passent à 230 € avec la mention « ouvert à tous, sans engagement ».
+  - Fichiers : `stages.html`, `planning.html`, `tarifs.html`, JSON-LD, `llms.txt`.
+  - Landing `/stages/` : le stage d'hiver passe « à la une » (`FEATURED = "hiv"`, encart du hero).
+  - `?stage=rattrapage` ajouté ; `?stage=hiver2` reste accepté.
+- JPO : le week-end des 20 & 21 mars 2027 remplace décembre partout.
+  - Pages, formulaires (site et landing), titre et description, Event JSON-LD, `llms.txt`.
+  - Horaires non figés : la réservation se fait par jour, avec un TODO visible dans le code.
+  - Les dates des cours de la semaine sont à confirmer.
+  - Planning : « 19 au 21 mars » corrigé en « 20 & 21 mars ».
+- Nouvelle page `/justplaycasting` (`pages/justplaycasting.html`) :
+  - title, description, H1, image de partage, sitemap (0.7), JSON-LD FAQPage + BreadcrumbList ;
+  - onglet dans le menu et lien dans le pied de page ;
+  - CTA ×3 vers Inscription, plus un bouton collant sur mobile ;
+  - événement `cta_click` dans le `dataLayer` (aucune balise de mesure installée à ce jour) ;
+  - seul lien externe : https://justplaycasting.fr.
+- Section 6, images et SEO :
+  - `build.py` ajoute width/height (depuis `tools/image_sizes.json`, à régénérer avec `tools/image_sizes.py`),
+    `loading="lazy"` hors premier écran et `decoding="async"` sur toutes les pages, sans changement visuel
+    (diff de captures sur 14 pages × 2 largeurs) ;
+  - alt descriptifs : pages Acting, Scénario · Réal (affiches : titres lus sur l'affiche, l'alt générique
+    « ancien du programme » est supprimé) et Tarifs ; sur les landings, l'alt suit la photo réellement
+    affichée (`ALT_PHOTO`) ;
+  - titres du pied de page en h2 et page Contact : plus de saut de niveau de titre sur les pages du site.
+- 4 agents de revue en lecture seule : `.claude/agents/com-reviewer.md`, `design-reviewer.md`,
+  `webdesign-reviewer.md`, `alt-auditor.md`.
+- Tests (Playwright) : boutons d'accueil, contenu et tarifs du bloc rentrée, pré-cochage des stages, formulaires JPO
+  (envoi simulé), page JustPlayCasting (H1, 3 CTA + bouton collant, lien externe unique, `dataLayer`, JSON-LD),
+  menu sur une ligne de 961 à 1 280 px, aucun débordement mobile, aucune erreur JS.
+- Retour arrière : `git revert` des commits du 2026-12-21, puis `python3 build.py`.
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.

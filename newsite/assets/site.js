@@ -319,4 +319,22 @@
     validate:function(field,checked){ return (checked("programme").length||checked("option").length) ? "" : "Cochez au moins un programme ou un cours ponctuel avant d’envoyer."; },
     fields:[["Programmes",function(f,c){ return joinList(c("programme").map(function(v){ if(/Scénario/.test(v)) return v+" — "+f("scenario_annee"); if(/Acting/.test(v)) return v+" — "+f("acting_annee"); return v; })); }],["Cours ponctuels",function(f,c){return joinList(c("option"));}],["Rentrée souhaitée","rentree"],["Créneaux préférés","creneau"],["Prénom","prenom"],["Nom","nom"],["Email","email"],["Téléphone","telephone"],["Message","message"],["Comment nous a connus","source"]]
   });
+  /* ---- suivi des clics sur les CTA marqués data-track (aucun outil de mesure n'est installé :
+     l'événement est prêt pour Google Tag Manager / gtag dès qu'une balise sera ajoutée) ---- */
+  document.addEventListener("click",function(e){
+    var el=e.target.closest&&e.target.closest("[data-track]"); if(!el) return;
+    var data={event:"cta_click", cta_id:el.getAttribute("data-track"), cta_text:(el.textContent||"").trim(), page_path:location.pathname};
+    try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push(data); if(typeof window.gtag==="function"){ window.gtag("event","cta_click",{cta_id:data.cta_id, cta_text:data.cta_text, page_path:data.page_path}); } }catch(err){}
+  });
+
+  /* ---- bouton collant mobile (page JustPlayCasting) : visible quand aucun autre CTA n'est à l'écran ---- */
+  (function(){
+    var bar=document.getElementById("sticky-cta"); if(!bar || !("IntersectionObserver" in window)) return;
+    var watched=[].slice.call(document.querySelectorAll("[data-sticky-watch], .site-footer")), visible=new Set();
+    var link=bar.querySelector("a");
+    function update(){ var show=visible.size===0 && window.scrollY>200; bar.classList.toggle("show",show); bar.setAttribute("aria-hidden",show?"false":"true"); if(link) link.tabIndex=show?0:-1; }
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting) visible.add(en.target); else visible.delete(en.target); }); update(); });
+    watched.forEach(function(w){ io.observe(w); });
+    window.addEventListener("scroll",update,{passive:true});
+  })();
 })();

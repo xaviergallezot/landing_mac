@@ -311,7 +311,7 @@ table.grid-table{ width:100%; border-collapse:collapse; min-width:560px; }
 /* ===== Footer ===== */
 .site-footer{ background:var(--ink2); color:var(--ondark); padding:64px 0 32px; }
 .footer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:36px; }
-.site-footer h4{ font-size:16px; letter-spacing:1px; margin-bottom:16px; }
+.site-footer h4, .site-footer .footer-h{ font-size:16px; letter-spacing:1px; margin-bottom:16px; }
 .site-footer a{ color:var(--ondark-muted); display:block; padding:5px 0; font-size:15px; }
 .site-footer a:hover{ color:#fff; }
 .footer-brand p{ color:var(--ondark-muted); font-size:15px; line-height:1.7; margin-top:12px; max-width:34ch; }
@@ -575,6 +575,24 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .price-lines{ margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
 .price-lines div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
 .price-lines dt{ color:var(--onlight); }
+.btn-lg{ padding:21px 38px; font-size:16px; }
+.text-link{ display:inline-block; font-size:15px; color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.text-link:hover{ color:var(--red); }
+.crumbs{ display:flex; flex-wrap:wrap; gap:8px; font-size:13px; color:var(--muted); margin-bottom:18px; }
+.crumbs a{ color:var(--muted); text-decoration:underline; text-underline-offset:3px; }
+.jpc-deal{ display:flex; flex-direction:column; gap:14px; background:var(--darkcard); border:1px solid rgba(224,38,31,.6); border-radius:var(--radius); padding:clamp(28px,4vw,44px); }
+.jpc-deal-num{ font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; font-size:clamp(56px,8vw,104px); line-height:.95; color:var(--red); }
+.jpc-deal p{ color:var(--ondark-muted); font-size:16px; line-height:1.7; margin-top:12px; }
+.jpc-steps{ max-width:62ch; }
+.jpc-strip{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px 26px; font-size:16px; color:var(--onlight); }
+.jpc-strip a{ text-decoration:underline; text-underline-offset:3px; font-weight:600; }
+.sticky-cta{ display:none; }
+@media (max-width:760px){
+  .sticky-cta{ position:fixed; left:12px; right:12px; bottom:12px; z-index:90; display:flex; transform:translateY(140%); transition:transform .25s ease; }
+  .sticky-cta.show{ transform:none; }
+  .sticky-cta .btn{ width:100%; padding:16px 18px; font-size:14px; letter-spacing:1.5px; box-shadow:0 14px 30px rgba(20,18,15,.3); }
+  .btn-lg{ width:100%; padding:18px 20px; }
+}
 .price-lines dd{ margin:0; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.5px; color:var(--ink); white-space:nowrap; }
 /* à la carte (fond sombre) */
 .carte{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px; }
@@ -613,6 +631,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/tarifs#webpage","url":"https://www.methodacting.fr/tarifs","name":"Tarifs — Method Acting Center Paris","description":"Tarifs des formations et ateliers du Method Acting Center. Facilités de paiement et offres à la rentrée.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/methode-maitriser.jpg"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Comment se passe le paiement ?","acceptedAnswer":{"@type":"Answer","text":"Aucun paiement en ligne. Après votre demande d'inscription, le bureau vous rappelle pour fixer un rendez-vous, puis tout se règle avec l'école : 9 mensualités par an sans surcoût, par trimestre ou en une fois."}},{"@type":"Question","name":"Le tarif exact dépend-il de mon programme ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les tarifs « dès » correspondent au programme de base. Ateliers à l'unité, année avancée ou cumul Acting + Scénario : un devis précis est établi ensemble."}},{"@type":"Question","name":"Puis-je entrer directement en 2e ou 3e année ?","acceptedAnswer":{"@type":"Answer","text":"Oui, sur audition, selon votre expérience. Les tarifs sont dégressifs à partir de la 3e année d'Acting."}},{"@type":"Question","name":"Et si je ne suis pas sûr(e) ?","acceptedAnswer":{"@type":"Answer","text":"Commencez par un cours d'essai gratuit ou un stage d'un week-end. Rien ne vous engage avant la demande d'inscription."}}]}]}</script>
+<style>:where(img[width][height]){height:auto}</style>
 </head>
 <body>
 <div class="topbar">
@@ -635,6 +654,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <a class="navlink" href="/jpo.html">Portes Ouvertes</a>
         <a class="navlink" href="/tarifs/">Tarifs</a>
         <a class="navlink" href="/planning.html">Planning</a>
+        <a class="navlink" href="/justplaycasting.html">JustPlayCasting</a>
       </div>
       <div class="nav-cta">
         <a class="btn btn-red" href="/inscription.html">S&rsquo;inscrire</a>
@@ -660,7 +680,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       </div>
     </div>
     <div data-reveal>
-      <div class="media-frame tall"><img src="/uploads/methode-maitriser.jpg" alt="Acteur en scène pendant un atelier au Method Acting Center"></div>
+      <div class="media-frame tall"><img src="/uploads/methode-maitriser.jpg" alt="Acteur en scène pendant un atelier au Method Acting Center" width="900" height="1125" decoding="async"></div>
     </div>
   </div>
 </section>
@@ -675,7 +695,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     <div class="steps mt-l">
       <a class="step" data-reveal href="/cours-essai.html#reservation">
         <span class="step-num">01</span>
-        <div class="step-media"><img src="/uploads/cours-acting-groupe-method-acting-center.jpg" alt="Cours d'acting en groupe"></div>
+        <div class="step-media"><img src="/uploads/cours-acting-groupe-method-acting-center.jpg" alt="Cours d'acting en groupe" width="1100" height="880" loading="lazy" decoding="async"></div>
         <div class="step-body">
           <span class="step-price">Gratuit</span>
           <h3>Tester un atelier</h3>
@@ -685,7 +705,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       </a>
       <a class="step" data-reveal href="/stages.html#prochainement">
         <span class="step-num">02</span>
-        <div class="step-media"><img src="/uploads/travail-de-scene-method-acting-center.jpg" alt="Travail de scène en stage"></div>
+        <div class="step-media"><img src="/uploads/travail-de-scene-method-acting-center.jpg" alt="Travail de scène en stage" width="1100" height="733" loading="lazy" decoding="async"></div>
         <div class="step-body">
           <span class="step-price">dès 160&nbsp;€</span>
           <h3>Un week-end de stage</h3>
@@ -695,7 +715,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       </a>
       <a class="step step--main" data-reveal href="#formations">
         <span class="step-num">03</span>
-        <div class="step-media"><img src="/uploads/direction-acteurs-method-acting-center.jpg" alt="Direction d'acteurs en formation"></div>
+        <div class="step-media"><img src="/uploads/direction-acteurs-method-acting-center.jpg" alt="Direction d'acteurs en formation" width="1100" height="733" loading="lazy" decoding="async"></div>
         <div class="step-body">
           <span class="step-price">dès 350&nbsp;€ <small>/ mois</small></span>
           <h3>La formation complète</h3>
@@ -718,7 +738,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 
     <div class="plans mt-xl">
       <article class="plan plan--red" data-reveal id="plan-acting">
-        <div class="plan-media"><img src="/uploads/scene-a-deux-acteurs-method-acting-center.jpg" alt="Scène à deux en cours d'acting"><span class="plan-badge">Le plus demandé</span></div>
+        <div class="plan-media"><img src="/uploads/scene-a-deux-acteurs-method-acting-center.jpg" alt="Scène à deux en cours d'acting" width="1100" height="733" loading="lazy" decoding="async"><span class="plan-badge">Le plus demandé</span></div>
         <div class="plan-body">
           <span class="kicker">Formation Acting</span>
           <h3>Devenir acteur</h3>
@@ -739,7 +759,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       </article>
 
       <article class="plan plan--blue" data-reveal id="plan-scenario">
-        <div class="plan-media"><img src="/uploads/direction-acteurs-stage-scenario-realisation-method-acting-center.jpg" alt="Direction d'acteurs sur un tournage"><span class="plan-badge plan-badge--blue">Écriture &amp; réalisation</span></div>
+        <div class="plan-media"><img src="/uploads/direction-acteurs-stage-scenario-realisation-method-acting-center.jpg" alt="Direction d'acteurs sur un tournage" width="1600" height="1066" loading="lazy" decoding="async"><span class="plan-badge plan-badge--blue">Écriture &amp; réalisation</span></div>
         <div class="plan-body">
           <span class="kicker">Formation Scénario &middot; Réalisation &middot; Direction d&rsquo;acteurs</span>
           <h3>Écrire, réaliser, diriger</h3>
@@ -777,23 +797,23 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     </div>
     <div class="carte mt-l">
       <a class="carte-item" data-reveal href="/inscription.html#formulaire">
-        <div class="carte-media"><img src="/uploads/portrait-acteur-method-acting-center.jpg" alt="Portrait d'acteur"></div>
+        <div class="carte-media"><img src="/uploads/portrait-acteur-method-acting-center.jpg" alt="Élève acteur souriant, la main au menton, en atelier au Method Acting Center" width="880" height="1100" loading="lazy" decoding="async"></div>
         <div class="carte-body"><span class="tag">Hebdomadaire &middot; en anglais</span><h3>Acting in English</h3><p>La Méthode, intégralement en anglais. Pour les profils internationaux.</p><span class="carte-price">Sur demande</span></div>
       </a>
       <a class="carte-item" data-reveal href="/inscription.html#formulaire">
-        <div class="carte-media"><img src="/uploads/tournage-acting-camera-stage-method-acting-center.jpg" alt="Acteur filmé face caméra"></div>
+        <div class="carte-media"><img src="/uploads/tournage-acting-camera-stage-method-acting-center.jpg" alt="Acteur filmé face caméra" width="1600" height="1066" loading="lazy" decoding="async"></div>
         <div class="carte-body"><span class="tag">Hebdomadaire</span><h3>Acting Caméra</h3><p>Le jeu face caméra et vos images&nbsp;: scènes filmées, book photo et bande démo.</p><span class="carte-price">Sur demande</span></div>
       </a>
       <a class="carte-item" data-reveal href="/inscription.html#formulaire">
-        <div class="carte-media"><img src="/uploads/atelier-scene-method-acting-center.jpg" alt="Atelier de scène"></div>
+        <div class="carte-media"><img src="/uploads/atelier-scene-method-acting-center.jpg" alt="Atelier de scène" width="1100" height="880" loading="lazy" decoding="async"></div>
         <div class="carte-body"><span class="tag">18 sessions &middot; à l&rsquo;année ou à la session</span><h3>Marché Professionnel &amp; Stratégie de carrière</h3><p>Directeurs de casting, agents, réalisateurs&hellip; et la stratégie de carrière avec David, fondateur de l&rsquo;école.</p><span class="carte-price">Sur demande</span></div>
       </a>
       <a class="carte-item" data-reveal href="/inscription.html#formulaire">
-        <div class="carte-media"><img src="/uploads/jpo-atelier-diner.jpg" alt="Atelier scène de dîner"></div>
+        <div class="carte-media"><img src="/uploads/jpo-atelier-diner.jpg" alt="Atelier scène de dîner" width="720" height="480" loading="lazy" decoding="async"></div>
         <div class="carte-body"><span class="tag">Hebdomadaire &middot; loisir</span><h3>Acting Amateur</h3><p>Un atelier ludique pour oser, se lâcher et se surprendre, sans objectif pro.</p><span class="carte-price carte-price--amount">dès 140&nbsp;€ <small>/ mois</small></span></div>
       </a>
       <a class="carte-item" data-reveal href="/inscription.html#formulaire">
-        <div class="carte-media"><img src="/uploads/jpo-atelier-echange.jpg" alt="Échange en atelier"></div>
+        <div class="carte-media"><img src="/uploads/jpo-atelier-echange.jpg" alt="Échange en atelier" width="720" height="480" loading="lazy" decoding="async"></div>
         <div class="carte-body"><span class="tag">Hebdomadaire &middot; loisir</span><h3>Improvisation</h3><p>Répartie, créativité et écoute du partenaire.</p><span class="carte-price">Sur demande</span></div>
       </a>
     </div>
@@ -874,22 +894,23 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <p>École d&rsquo;acteurs, de scénaristes et de réalisateurs à Paris. La Méthode (Stanislavski / Actors Studio), depuis 1999.</p>
       </div>
       <div>
-        <h4>Formations</h4>
+        <h2 class="footer-h">Formations</h2>
         <a href="/acting.html">Acting &mdash; devenir acteur</a>
         <a href="/scenario-real.html">Scénario &middot; Réalisation</a>
         <a href="/stages.html">Stages</a>
         <a href="/tarifs/">Tarifs</a>
       </div>
       <div>
-        <h4>Commencer</h4>
+        <h2 class="footer-h">Commencer</h2>
         <a href="/cours-essai.html">Cours d&rsquo;essai gratuit</a>
         <a href="/jpo.html">Journées Portes Ouvertes</a>
         <a href="/inscription.html">Demande d&rsquo;inscription</a>
         <a href="/planning.html">Planning</a>
         <a href="/contact.html">Contact</a>
+        <a href="/justplaycasting.html">JustPlayCasting &middot; 1 mois offert</a>
       </div>
       <div>
-        <h4>Nous contacter</h4>
+        <h2 class="footer-h">Nous contacter</h2>
         <a href="mailto:contact@methodacting.fr">contact@methodacting.fr</a>
         <a href="tel:+33607414125">+33 6 07 41 41 25</a>
         <a href="https://wa.me/qr/TPPR3BYKF55FD1" target="_blank" rel="noopener">WhatsApp</a>
@@ -898,7 +919,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <a href="https://www.facebook.com/MethodActingCenter" target="_blank" rel="noopener">Facebook</a>
       </div>
       <div>
-        <h4>Nous trouver</h4>
+        <h2 class="footer-h">Nous trouver</h2>
         <a href="https://maps.app.goo.gl/g2R9hy4GzSkP9gU17" target="_blank" rel="noopener" style="line-height:1.6">93, avenue d&rsquo;Italie<br>75013 Paris</a>
         <span style="color:#B7B0A6; font-size:14px; display:block; padding:6px 0 0; line-height:1.6">Métro&nbsp;: M7 Maison Blanche &middot; M5 Place d&rsquo;Italie</span>
       </div>
@@ -1231,6 +1252,24 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     validate:function(field,checked){ return (checked("programme").length||checked("option").length) ? "" : "Cochez au moins un programme ou un cours ponctuel avant d’envoyer."; },
     fields:[["Programmes",function(f,c){ return joinList(c("programme").map(function(v){ if(/Scénario/.test(v)) return v+" — "+f("scenario_annee"); if(/Acting/.test(v)) return v+" — "+f("acting_annee"); return v; })); }],["Cours ponctuels",function(f,c){return joinList(c("option"));}],["Rentrée souhaitée","rentree"],["Créneaux préférés","creneau"],["Prénom","prenom"],["Nom","nom"],["Email","email"],["Téléphone","telephone"],["Message","message"],["Comment nous a connus","source"]]
   });
+  /* ---- suivi des clics sur les CTA marqués data-track (aucun outil de mesure n'est installé :
+     l'événement est prêt pour Google Tag Manager / gtag dès qu'une balise sera ajoutée) ---- */
+  document.addEventListener("click",function(e){
+    var el=e.target.closest&&e.target.closest("[data-track]"); if(!el) return;
+    var data={event:"cta_click", cta_id:el.getAttribute("data-track"), cta_text:(el.textContent||"").trim(), page_path:location.pathname};
+    try{ window.dataLayer=window.dataLayer||[]; window.dataLayer.push(data); if(typeof window.gtag==="function"){ window.gtag("event","cta_click",{cta_id:data.cta_id, cta_text:data.cta_text, page_path:data.page_path}); } }catch(err){}
+  });
+
+  /* ---- bouton collant mobile (page JustPlayCasting) : visible quand aucun autre CTA n'est à l'écran ---- */
+  (function(){
+    var bar=document.getElementById("sticky-cta"); if(!bar || !("IntersectionObserver" in window)) return;
+    var watched=[].slice.call(document.querySelectorAll("[data-sticky-watch], .site-footer")), visible=new Set();
+    var link=bar.querySelector("a");
+    function update(){ var show=visible.size===0 && window.scrollY>200; bar.classList.toggle("show",show); bar.setAttribute("aria-hidden",show?"false":"true"); if(link) link.tabIndex=show?0:-1; }
+    var io=new IntersectionObserver(function(entries){ entries.forEach(function(en){ if(en.isIntersecting) visible.add(en.target); else visible.delete(en.target); }); update(); });
+    watched.forEach(function(w){ io.observe(w); });
+    window.addEventListener("scroll",update,{passive:true});
+  })();
 })();
 
 </script>

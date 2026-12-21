@@ -13,7 +13,7 @@ Construit le dossier de déploiement `dist/` — copie conforme de ce qui doit �
 
 Règle : toute image du site, quelle que soit la page, est référencée en absolu `/uploads/<fichier>`.
 """
-import os, re, shutil, subprocess, sys, json, datetime
+import json, os, re, shutil, subprocess, sys, datetime
 
 SITE = "https://www.methodacting.fr"
 
@@ -59,6 +59,8 @@ PAGES = [
      "Stages week-end (Initiation à la Méthode, Approche d'une scène, Scénario & Réalisation, Acting Caméra) et stages intensifs pendant les vacances, à Paris."),
     ("inscription", "inscription.html", "Inscription — Method Acting Center Paris",
      "Demandez votre rendez-vous d'inscription : formations Acting (4 ans), Scénario · Réalisation & Direction d'acteurs (2 ans) et cours ponctuels. Rentrée de septembre ou rentrée décalée en janvier."),
+    ("justplaycasting", "justplaycasting.html", "JustPlayCasting : 1 mois offert pour les élèves du MAC",
+     "JustPlayCasting x Method Acting Center : 1 mois offert aux inscrits du MAC. L'agent IA qui postule aux castings pour vous, pendant votre formation."),
 ]
 
 # URL publique de chaque page : URLs propres, sauf jpo.html et stages.html (dossiers homonymes = landings)
@@ -68,6 +70,7 @@ def canonical(slug, out):
     return SITE + "/" + slug
 
 OG_IMAGES = {
+    "justplaycasting": "hero-jeu-face-camera.jpg",
     "index": "scene-a-deux-acteurs-method-acting-center.jpg",
     "acting": "methode-declencher.jpg",
     "scenario-real": "tournage-equipe-terrasse-acteurs-method-acting-center.jpg",
@@ -146,6 +149,16 @@ def jsonld(slug, out, title, desc):
             {"@type": "Event", "name": "Stage Acting Caméra", "startDate": "2027-02-20", "endDate": "2027-02-21", "url": stages_url, "description": "Adapter son jeu aux contraintes techniques d'un tournage. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
             {"@type": "Event", "name": "Stage intensif de printemps", "startDate": "2027-04-16", "endDate": "2027-04-18", "url": stages_url, "description": "Trois jours pour condenser les techniques des stages A et B. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
         ]
+    if slug == "justplaycasting":
+        # Doit rester identique à la FAQ visible de pages/justplaycasting.html
+        graph.append({"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": "C'est quoi, JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "Un agent d'intelligence artificielle qui repère les castings adaptés à votre profil et y postule pour vous, depuis votre boîte mail."}},
+            {"@type": "Question", "name": "Combien coûte JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement est proposé dès 19 € par mois. Avec le Method Acting Center, votre premier mois est offert."}},
+            {"@type": "Question", "name": "Qui a droit au mois offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute personne inscrite au Method Acting Center."}},
+            {"@type": "Question", "name": "Comment obtenir mon mois gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Inscrivez-vous au Method Acting Center : l'équipe vous transmet ensuite votre accès avec le mois offert. Pas de code promo à chercher."}}]})
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "JustPlayCasting", "item": url}]})
     if slug == "cours-essai":
         graph.append({"@type": "Offer", "name": "Cours d'essai gratuit", "description": "2 cours d'essai offerts, toute l'année, dans les ateliers du Method Acting Center, sans engagement.", "price": "0", "priceCurrency": "EUR", "url": url, "offeredBy": {"@id": ORG["@id"]}, "availability": "https://schema.org/InStock"})
     if slug == "tarifs":
@@ -161,7 +174,7 @@ def jsonld(slug, out, title, desc):
 
 def sitemap():
     today = datetime.date.today().isoformat()
-    prio = {"index": "1.0", "acting": "0.9", "scenario-real": "0.9", "stages": "0.9", "cours-essai": "0.9", "jpo": "0.8", "inscription": "0.8", "tarifs": "0.8", "planning": "0.6", "contact": "0.5"}
+    prio = {"index": "1.0", "acting": "0.9", "scenario-real": "0.9", "stages": "0.9", "cours-essai": "0.9", "jpo": "0.8", "inscription": "0.8", "tarifs": "0.8", "planning": "0.6", "contact": "0.5", "justplaycasting": "0.7"}
     rows = "".join("  <url><loc>%s</loc><lastmod>%s</lastmod><changefreq>%s</changefreq><priority>%s</priority></url>\n" % (
         canonical(s, o), today, "weekly" if s in ("index", "stages", "planning", "jpo") else "monthly", prio[s]) for s, o, *_ in PAGES)
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
@@ -173,6 +186,84 @@ def tarifs_folder_variant(html):
         if slug in ("index", "tarifs"): continue
         html = html.replace('href="' + out, 'href="/' + out)
     return html.replace('href="tarifs.html', 'href="/tarifs/')
+
+# ---------- Images : dimensions, chargement différé, alt des landings ----------
+IMG_SIZES = json.load(open(os.path.join(HERE, "tools", "image_sizes.json"), encoding="utf-8"))
+# Alt descriptif par photo, appliqué aux landings (/jpo/, /jposr/, /stages/) dont la photo d'un emplacement
+# est choisie par la table JS IMAGES : l'alt suit ainsi toujours la photo réellement affichée.
+ALT_PHOTO = {
+    "actrice-emotion-forte-method-acting-center.jpg": "Actrice penchée sur un canapé, le visage ouvert par une émotion forte, en exercice d'acting",
+    "actrice-emotion-stage-initiation-method-acting-center.jpg": "Actrice au regard intense pendant un stage d'initiation à la Méthode",
+    "atelier-scene-method-acting-center.jpg": "Atelier de scène : une actrice lit son texte, assise au sol face au groupe",
+    "cours-acting-groupe-method-acting-center.jpg": "Élèves assis en cercle pendant un cours d'acting au Method Acting Center",
+    "direction-acteurs-method-acting-center.jpg": "Direction d'acteurs : un acteur saisit le bras de son partenaire sous le regard d'une actrice",
+    "direction-acteurs-stage-scenario-realisation-method-acting-center.jpg": "Un réalisateur dirige deux actrices assises pendant un stage de scénario et réalisation",
+    "etreinte-emotion-scene-a-deux-method-acting-center.jpg": "Une actrice enlace un acteur en pleurs pendant une scène à deux",
+    "hero-jeu-face-camera.jpg": "Acteur filmé en gros plan, son visage sur l'écran de contrôle de la caméra",
+    "hero-tournage-exterieur.jpg": "Tournage en extérieur : clap devant une actrice aux cheveux longs, dans un jardin",
+    "jpo-atelier-diner.jpg": "Scène de dîner jouée en atelier : trois acteurs autour d'une table, lumière rouge et verte",
+    "jpo-atelier-echange.jpg": "Acteurs et équipe réunis autour d'un moniteur pendant un tournage, dans une grange",
+    "jpo-atelier-scene.jpg": "Face-à-face entre deux acteurs assis à une table en bois pendant un atelier",
+    "methode-declencher.jpg": "Acteur au regard intense dans la pénombre : une émotion déclenchée en scène",
+    "methode-maitriser.jpg": "Acteur au visage grave et maîtrisé, éclairé dans l'obscurité",
+    "methode-reproduire.jpg": "Actrice qui éclate de rire, les bras croisés sur la poitrine",
+    "portrait-acteur-costume-lumiere-bleue-method-acting-center.jpg": "Acteur en costume, regard baissé, sous une lumière bleue",
+    "portrait-acteur-method-acting-center.jpg": "Élève acteur souriant, la main au menton, en atelier au Method Acting Center",
+    "retour-camera-tournage-exterieur-actrices-method-acting-center.jpg": "Retour caméra en tournage extérieur : un cadreur filme deux actrices",
+    "scene-a-deux-acteurs-method-acting-center.jpg": "Scène à deux sur un plateau : une actrice et un acteur face à face, mains jointes",
+    "scene-a-deux-tournage-interieur-method-acting-center.jpg": "Scène à deux tournée en intérieur : une actrice et un acteur près d'une lampe",
+    "scene-de-bar-acteur-tournage-method-acting-center.jpg": "Acteur souriant dans une scène de bar tournée pendant un stage",
+    "scene-theatre-tension-acteurs-method-acting-center.jpg": "Scène de tension : un acteur debout au-dessus de son partenaire allongé au sol",
+    "tournage-acting-camera-stage-method-acting-center.jpg": "Caméra sur trépied filmant un acteur assis pendant un stage Acting Caméra",
+    "tournage-equipe-terrasse-acteurs-method-acting-center.jpg": "Tournage en terrasse : deux acteurs à table entourés de l'équipe technique",
+    "tournage-exterieur-foret-acteurs-method-acting-center.jpg": "Deux acteurs en costume filmés en forêt pendant un tournage",
+    "travail-de-scene-method-acting-center.jpg": "Travail de scène : une actrice enlace son partenaire allongé sur un canapé",
+    "travail-de-scene-noir-et-blanc-method-acting-center.jpg": "Scène à deux en noir et blanc : un acteur et une actrice se font face",
+    # affiches (texte incrusté : l'alt reprend le titre et le nom lisibles sur l'affiche)
+    "MV5BMWEwZDY1MTUtNWY2MC00NzY0LTk3MjEtMzJhOGI0NGIwZDQwXkEyXkFqcGc@._V1_.jpg": "Affiche du film « Mitraille & Mascara » de Rami Ghorra",
+    "MV5BODFhOTMwZDYtMzU5My00YWI0LTg3NTAtNDIzZDRiYTEyYjM5XkEyXkFqcGc@._V1_.jpg": "Affiche du film « How to be Kong » de Riccardo Monica",
+    "MV5BODgxZGFmNzUtZmFjZC00YjFhLWJhYzktNDg3NjA3NDE4NzgwXkEyXkFqcGc@._V1_.jpg": "Affiche du film « Miroir »",
+    "MV5BYmY2MTExZGMtMGJlMi00NzhhLTg5YzItYWFiNzE0MjdiZjUyXkEyXkFqcGc@._V1_.jpg": "Affiche du film « La Guerre des autres » de Rami Ghorra",
+    "MV5BYzAxMDY5ZjUtNzc4Mi00NzAzLTk4NjgtMzUzNTYyNTNlZGU0XkEyXkFqcGc@._V1_.jpg": "Affiche du film « Sève »",
+    "8227-NtHH2rIV3cEI0SGht47D-catalogue.jpg": "Affiche « Larry Benzaken, journal d'une banalité extraordinaire »",
+    "95495ae71c-poster.jpg": "Affiche du film « La Onzième Plaie »",
+    "22Lines22-de-Riccardo-Monica-min.png": "Affiche du film « Lines » de Riccardo Monica",
+    "22Goodbye-Melodie22-de-Davids-Barrouk-min.png": "Affiche du film « Goodbye Mélodie » de David Barrouk",
+    "Cheap-Thrill_-de-Davids-Barrouk-Obedience-Films-min.png": "Affiche du film « Cheap Thrill » de David Barrouk",
+    "affichenoirjuifetborgne_sammydavisjr_1760365016.jpg": "Affiche « Noir juif et borgne », odyssée musicale de Hugues Duquesne et Larry Benzaken",
+}
+IMG_TAG = re.compile(r"<img\b[^>]*>")
+def _attr(tag, name):
+    m = re.search(r'\s%s="([^"]*)"' % name, tag); return m.group(1) if m else None
+def _set(tag, name, value):
+    if _attr(tag, name) is not None:
+        return re.sub(r'(\s%s=")[^"]*(")' % name, lambda m: m.group(1) + value + m.group(2), tag, count=1)
+    return tag[:-1].rstrip("/").rstrip() + ' %s="%s">' % (name, value)
+
+def image_attrs(html, landing=False):
+    """width/height (anti-CLS), loading=lazy hors premier écran, alt des landings."""
+    urls = dict(re.findall(r'(\w+):\s*\{\s*url:\s*"/uploads/([^"]+)"', html)) if landing else {}
+    seen = [0]
+    def fix(m):
+        tag = m.group(0); i = seen[0]; seen[0] += 1
+        src = _attr(tag, "src") or ""
+        key = _attr(tag, "data-img")
+        name = urls.get(key) if key else os.path.basename(src)
+        if name in IMG_SIZES and _attr(tag, "width") is None:
+            w, h = IMG_SIZES[name]; tag = _set(_set(tag, "width", str(w)), "height", str(h))
+        hero = i == 0 or (key or "").startswith("hero")
+        if not hero and _attr(tag, "loading") is None:
+            tag = _set(tag, "loading", "lazy")
+        if _attr(tag, "decoding") is None:
+            tag = _set(tag, "decoding", "async")
+        if landing and key and name in ALT_PHOTO and 'aria-hidden="true"' not in tag and _attr(tag, "alt") != "":
+            tag = _set(tag, "alt", ALT_PHOTO[name].replace("&", "&amp;").replace("'", "&rsquo;"))
+        return tag
+    html = IMG_TAG.sub(fix, html)
+    # les attributs width/height ne doivent jamais déformer une image : la hauteur suit la largeur réelle
+    if "</head>" in html and ":where(img[width][height])" not in html:
+        html = html.replace("</head>", "<style>:where(img[width][height]){height:auto}</style>\n</head>", 1)
+    return html
 
 def build():
     if os.path.isdir(DIST): shutil.rmtree(DIST)
@@ -209,6 +300,14 @@ def build():
 
     # 5) landing stages (générée à partir de static/jpo/index.html)
     subprocess.run([sys.executable, os.path.join(HERE, "tools", "build_landing_stages.py")], check=True)
+
+    # 5b) images : dimensions, chargement différé, alt des landings (toutes les pages HTML générées)
+    for root, dirs, files in os.walk(DIST):
+        for f in files:
+            if not f.endswith(".html"): continue
+            p = os.path.join(root, f); rel = os.path.relpath(p, DIST)
+            c = open(p, encoding="utf-8").read()
+            open(p, "w", encoding="utf-8").write(image_attrs(c, landing=rel.split(os.sep)[0] in ("jpo", "jposr", "stages")))
 
     # 6) garde-fous : aucun placeholder, aucune image en relatif ou en base64, aucun fichier manquant
     uploads = set(os.listdir(os.path.join(DIST, "uploads")))

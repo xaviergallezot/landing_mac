@@ -58,7 +58,7 @@ signalée avant usage.
 | Frais annexes | 200 € de frais d'inscription annuels ; semaine intensive de rentrée en supplément : 300 € | Page tarifs | Vérifié |
 | Modalités de paiement | Mensualités ; aucun paiement en ligne, finalisation avec le bureau | Page tarifs | Vérifié |
 | Dates et horaires | Rentrée de septembre ; rentrée décalée le 4 janvier 2027 ; fin des ateliers le 2 juillet 2027 | Page planning, llms.txt | Vérifié |
-| Parcours de rentrée décalée (janvier 2027) | Rentrée en janvier 2027 ; deux week-ends intensifs les 9–10 et 16–17 janvier ; prix du parcours : 2 880 € (non publié : la landing `/jpo/` ne doit pas afficher de tarif, ajustements du 2026-11-19) ; les deux week-ends sont des week-ends de rattrapage des notions du premier trimestre | Brief du propriétaire « BRIEF FINAL — MISE À JOUR LANDING JPO », reçu le 2026-11-19 ; brief « Ajustements finaux », même jour | Vérifié (propriétaire, 2026-11-19) |
+| Parcours de rentrée décalée (janvier 2027) | Intégration immédiate + rattrapage en parcours intensif sur 6 mois ; rentrées tardives acceptées jusqu'à début février. Stage intensif d'hiver 9 & 10 janvier 2027 (16 h, 2 × 8 h : bases de la Méthode + travail de scène, rattrape la semaine intensive de début d'année) ; ateliers hebdomadaires dès la 1re semaine de janvier (2 ateliers de 4 h selon disponibilités) ; stage intensif de rattrapage 16 & 17 janvier 2027 (16 h : exploration, backstory, scènes 1). Les 2 stages sont ouverts à tous, sans engagement. Indisponible : rattrapage en coaching privé ou autres stages. Tarif : 200 € inscription + 230 € + 230 € + 6 × 370 € = **2 880 €**, paiement échelonné possible (durée [À VALIDER]). Publié sur `/inscription` ; non affiché sur `/jpo/` (décision du 2026-11-19) | Brief de Rami Ghorra (équipe), relayé par le propriétaire le 2026-12-21 | Vérifié |
 | Modalités d'admission | Demande de rendez-vous d'inscription via le formulaire | Page inscription | Vérifié |
 | Cours d'essai | 2 cours d'essai gratuits, toute l'année, dans les ateliers avec les élèves | Page cours-essai | Vérifié |
 | Lien d'inscription | https://www.methodacting.fr/inscription | Site | Vérifié |
@@ -78,7 +78,7 @@ signalée avant usage.
 | Frais annexes | 200 € de frais d'inscription annuels | Page tarifs | Vérifié |
 | Modalités de paiement | Mensualités ; aucun paiement en ligne | Page tarifs | Vérifié |
 | Dates et horaires | Rentrée de septembre ; rentrée décalée en janvier 2027 | Page planning | Vérifié |
-| Parcours de rentrée décalée (janvier 2027) | Rentrée en janvier 2027 ; 20 heures de rattrapage en visioconférence ; prix du parcours : 2 650 € (non publié, idem) ; les 20 h de visioconférence servent au rattrapage du programme commencé en septembre | Brief du propriétaire « BRIEF FINAL — MISE À JOUR LANDING JPO », reçu le 2026-11-19 ; brief « Ajustements finaux », même jour | Vérifié (propriétaire, 2026-11-19) |
+| Parcours de rentrée décalée (janvier 2027) | Intégration dès le 1er week-end de janvier (date exacte [À VALIDER]) ; en parallèle 20 h de rattrapage en visioconférence avec David (4 cours de 5 h), condensé du 1er trimestre. Tarif : 200 € inscription + 350 € ateliers de rattrapage (obligatoires) + 6 × 350 € = **2 650 €**, paiement échelonné possible (durée [À VALIDER]) | Brief de Rami Ghorra, 2026-12-21 | Vérifié |
 | Modalités d'admission | Rendez-vous d'inscription via le formulaire | Page inscription | Vérifié |
 | Cours d'essai | Cours d'essai gratuit disponible | Page cours-essai | Vérifié |
 | Lien d'inscription | https://www.methodacting.fr/inscription?programme=scenario | Site | Vérifié |
@@ -100,8 +100,8 @@ signalée avant usage.
 | Stage A — Initiation à la Méthode | 17 & 18 octobre 2026 | 160 € | Pages stages, planning ; générateur `/stages/` | Vérifié |
 | Stage Scénario, Réalisation & Direction d'acteurs | 7 & 8 novembre 2026 | 160 € | Idem | Vérifié |
 | Stage B — Approche d'une scène | 14 & 15 novembre 2026 | 160 € | Idem | Vérifié |
-| Stage intensif d'hiver | 9 & 10 janvier 2027 | sur demande | Idem | Vérifié (dates) / À confirmer (prix) |
-| Stage intensif d'hiver, 2e week-end | 16 & 17 janvier 2027 ; réservable séparément du 9 & 10 ; 2e week-end du parcours de rentrée décalée Acting | sur demande | Propriétaire, 2026-11-19 | Vérifié (dates, réservation séparée, tarif sur demande) |
+| Stage intensif d'hiver | 9 & 10 janvier 2027 · 16 h (2 × 8 h) · ouvert à tous, sans engagement | 230 € | Brief de Rami Ghorra, 2026-12-21 | Vérifié |
+| Stage intensif de rattrapage (ex « 2e week-end ») | 16 & 17 janvier 2027 · 16 h · exploration, backstory, scènes 1 · ouvert à tous, sans engagement | 230 € | Brief de Rami Ghorra, 2026-12-21 | Vérifié |
 | Stage Acting Caméra | 20 & 21 février 2027 | sur demande | Idem | Vérifié (dates) / À confirmer (prix) |
 | Stage intensif de printemps | 16, 17 & 18 avril 2027 | sur demande | Idem | Vérifié (dates) / À confirmer (prix) |
 
@@ -113,13 +113,24 @@ est le « stage intensif d'hiver ». Confirmé par le propriétaire le 2026-11-1
 est un stage distinct, réservable séparément, tarif sur demande (propriétaire, 2026-11-19). Les prix 2 880 € et 2 650 € concernent l'ensemble du parcours de rentrée décalée,
 pas les mensualités annuelles. Ils ne sont publiés nulle part : le propriétaire a demandé le 2026-11-19 de les retirer de `/jpo/`. Ils sont communiqués lors des échanges ou sur demande.
 
+### Partenariat JustPlayCasting
+
+| Champ | Valeur | Source | Statut |
+|---|---|---|---|
+| Nature | Agent IA qui repère les castings adaptés au profil et postule à la place de l'acteur, depuis sa boîte mail | Brief de Rami Ghorra, 2026-12-21 | Vérifié (propriétaire) |
+| Partenariat | Method Acting Center partenaire direct du fondateur ; 1 mois gratuit pour les inscrits du MAC | Idem | Vérifié |
+| Prix public | dès 19 € / mois (seul prix publiable) | Idem | Vérifié |
+| Lien autorisé | https://justplaycasting.fr uniquement ; le lien de remise ne doit jamais être publié | Idem | Règle |
+| Mode d'envoi de l'accès aux inscrits | [À VALIDER] | — | Non confirmé |
+| Qui y a droit exactement (formation annuelle seulement, ou aussi stages / ateliers ponctuels) | [À VALIDER] — la page dit « toute personne inscrite au Method Acting Center » | — | Non confirmé |
+
 ### Journées Portes Ouvertes
 
 | Session | Dates | Prix | Source | Statut |
 |---|---|---|---|---|
 | JPO décembre | 12 & 13 décembre 2026 | gratuit | Pages jpo, planning | Vérifié |
 | JPO décembre · horaires | Sam. 12 déc. : Travail émotionnel 13h–15h, Travail de scène 15h30–17h30, Scénario, Réalisation & Direction d'acteurs 18h–20h · Dim. 13 déc. : Travail émotionnel 13h–15h, Travail de scène 15h30–17h30, Acting in English 18h–20h · En semaine (intégration du cours hebdomadaire, comme un cours d'essai) : Acting Amateur mer. 9 déc. 19h30–22h30, Improvisation ven. 11 déc. 10h–13h · Screenwriting in English non proposé | gratuit | Propriétaire, message du 2026-10-17 | Vérifié |
-| JPO mars | 19 au 21 mars 2027 | gratuit | Page planning, llms.txt | Vérifié |
+| JPO mars | Week-end des 20 & 21 mars 2027 (remplace « 19 au 21 mars ») · week-end : Travail émotionnel, Travail de scène, Acting in English, Scénario, Réalisation & Direction d'acteurs · semaine : Improvisation, Acting Amateur · horaires et dates des cours de la semaine [À VALIDER] | gratuit | Brief de Rami Ghorra, 2026-12-21 | Vérifié (dates du week-end) |
 | JPO mai | 28 au 30 mai 2027 | gratuit | Page planning, llms.txt | Vérifié |
 
 ### Modalités et niveaux des stages (brief du propriétaire du 2026-11-09)

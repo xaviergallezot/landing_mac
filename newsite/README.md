@@ -63,4 +63,5 @@ les profils perdus et les plans statiques. Les affiches du carrousel de films ne
 1. Déposer le fichier dans `assets/img/` avec un nom explicite (minuscules, tirets, sans accents).
 2. Le référencer dans la page source avec `{{ROOT}}assets/img/nom.jpg` (pages du site)
    ou `/uploads/nom.jpg` (landings et générateur).
-3. Relancer `python3 build.py` puis déposer `dist/`.
+3. Relancer `python3 tools/image_sizes.py` (dimensions des images, utilisées pour width/height), puis `python3 build.py`, puis déposer `dist/`.
+4. Alt : sur les pages du site, l'écrire dans la page source ; sur les landings, ajouter la photo dans `ALT_PHOTO` (`build.py`).
