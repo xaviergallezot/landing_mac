@@ -525,5 +525,12 @@ après avoir écrit ses quatre livrables ; ils sont complets.
     Method Acting Center et j'active mon mois offert ».
 - Paiement échelonné : durée toujours inconnue, la mention reste « Paiement échelonné possible ».
 
+### 2026-12-21 — [RENTREE-2027-004]
+
+- JustPlayCasting : mode d'envoi précisé par le propriétaire. Une fois inscrits à la formation, les élèves reçoivent
+  de l'école de quoi créer leur compte avec 1 mois offert. Étape 2, FAQ et JSON-LD mis à jour ; le lien de remise
+  n'est jamais publié.
+- Échelonnement : « probablement jusqu'en août », non confirmé, donc non affiché (TODO mis à jour).
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.
