@@ -503,5 +503,13 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   menu sur une ligne de 961 à 1 280 px, aucun débordement mobile, aucune erreur JS.
 - Retour arrière : `git revert` des commits du 2026-12-21, puis `python3 build.py`.
 
+### 2026-12-21 — [RENTREE-2027-002]
+
+- Précision du propriétaire : pas de date fixe d'intégration pour le Scénario, car le format (présentiel ou en ligne)
+  s'adapte aux inscrits.
+- `pages/inscription.html` : « Intégration dès le 1er week-end de janvier » et son TODO remplacés par
+  « Vous rejoignez le groupe en cours d'année » + « 4 sessions de rattrapage de 5 h » (20 h en ligne avec David).
+- `static/llms.txt` et registre des faits alignés.
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.

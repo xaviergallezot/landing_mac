@@ -127,7 +127,7 @@ Sur les landings, l'alt est calculé d'après la photo réellement affichée.
 
 | Point | Où | Ce qui est affiché en attendant |
 |---|---|---|
-| Date exacte du « 1er week-end de janvier » (Scénario) | `inscription.html` | « Intégration dès le 1er week-end de janvier » |
+| ~~Date exacte du « 1er week-end de janvier » (Scénario)~~ | `inscription.html` | **Résolu le 21/12** : « Vous rejoignez le groupe en cours d'année » + « 4 sessions de rattrapage de 5 h » |
 | Horaires des JPO de mars et dates des cours de la semaine | `jpo.html`, `site.js`, landing `/jpo/` | « Horaires communiqués prochainement » ; réservation par jour, créneau confirmé par email |
 | Mode d'envoi du lien de remise JustPlayCasting | `justplaycasting.html` | « Après votre inscription, vous recevez votre accès avec le mois offert » |
 | Durée de l'échelonnement du paiement | `inscription.html` | « Paiement échelonné possible » |
