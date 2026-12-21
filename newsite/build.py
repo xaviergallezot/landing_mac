@@ -70,7 +70,7 @@ def canonical(slug, out):
     return SITE + "/" + slug
 
 OG_IMAGES = {
-    "justplaycasting": "hero-jeu-face-camera.jpg",
+    "justplaycasting": "retour-moniteur-tournage-foret-acteur-justplaycasting.jpg",
     "index": "scene-a-deux-acteurs-method-acting-center.jpg",
     "acting": "methode-declencher.jpg",
     "scenario-real": "tournage-equipe-terrasse-acteurs-method-acting-center.jpg",
@@ -218,6 +218,7 @@ ALT_PHOTO = {
     "tournage-equipe-terrasse-acteurs-method-acting-center.jpg": "Tournage en terrasse : deux acteurs à table entourés de l'équipe technique",
     "tournage-exterieur-foret-acteurs-method-acting-center.jpg": "Deux acteurs en costume filmés en forêt pendant un tournage",
     "travail-de-scene-method-acting-center.jpg": "Travail de scène : une actrice enlace son partenaire allongé sur un canapé",
+    "retour-moniteur-tournage-foret-acteur-justplaycasting.jpg": "Moniteur de tournage en forêt montrant un acteur en gros plan, ses partenaires en arrière-plan",
     "travail-de-scene-noir-et-blanc-method-acting-center.jpg": "Scène à deux en noir et blanc : un acteur et une actrice se font face",
     # affiches (texte incrusté : l'alt reprend le titre et le nom lisibles sur l'affiche)
     "MV5BMWEwZDY1MTUtNWY2MC00NzY0LTk3MjEtMzJhOGI0NGIwZDQwXkEyXkFqcGc@._V1_.jpg": "Affiche du film « Mitraille & Mascara » de Rami Ghorra",

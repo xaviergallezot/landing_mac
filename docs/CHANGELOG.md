@@ -544,8 +544,9 @@ après avoir écrit ses quatre livrables ; ils sont complets.
 - Stages : Acting Caméra (20 & 21 février 2027, seule session datée) passe en première position et en carte mise en
   avant (`id="stage-camera"`).
   - Le lien « Tester en stage » de la page Acting pointe désormais vers `#weekend`.
-- Photo JustPlayCasting : en attente du fichier en haute définition. La version reçue dans le chat fait 375 × 250 px,
-  trop petite pour le haut de page.
+- Photo JustPlayCasting : la photo transmise par le propriétaire (moniteur de tournage en forêt, acteur en gros plan) remplace
+  celle du haut de page et l'image de partage. Fichier `retour-moniteur-tournage-foret-acteur-justplaycasting.jpg`,
+  redimensionné en 1 600 × 1 064 px (124 Ko) ; alt de 116 caractères.
 
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.
