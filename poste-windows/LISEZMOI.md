@@ -11,7 +11,8 @@ Double-cliquez sur `Installer-raccourci.bat`. Une icône **Projet MAC** apparaî
 Double-cliquez sur **Projet MAC**. Le script :
 1. ouvre **Claude**, en haut à gauche de l'écran ;
 2. ouvre **FileZilla**, en haut à droite ;
-3. ouvre **Windows PowerShell** dans le dossier du projet (`PS D:\Projets IT\landing_mac>`), en bas sur toute la largeur.
+3. ouvre **Windows PowerShell** dans le dossier du projet (`PS D:\Projets IT\landing_mac>`), en bas à gauche ;
+4. ouvre l'**Explorateur de fichiers** sur `newsite\dist` (le dossier à envoyer par FTP), en bas à droite.
 
 Une application déjà ouverte n'est pas relancée : elle est seulement replacée. Un nouveau clic remet donc tout en ordre.
 

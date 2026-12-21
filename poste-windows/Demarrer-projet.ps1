@@ -2,7 +2,8 @@
   Démarrer le projet Method Acting Center : ouvre et range trois fenêtres.
     - en haut à gauche  : Claude
     - en haut à droite  : FileZilla
-    - en bas (largeur)  : PowerShell, placé dans le dossier du projet
+    - en bas à gauche   : PowerShell, placé dans le dossier du projet
+    - en bas à droite   : l'Explorateur de fichiers, ouvert sur newsite\dist (le dossier à envoyer par FTP)
   Si une application est déjà ouverte, elle n'est pas relancée : elle est seulement replacée.
   Lancement : double-clic sur l'icône « Projet MAC » du bureau (créée par Installer-raccourci.bat).
 #>
@@ -85,6 +86,24 @@ function Attendre-Titre([string]$titre, [int]$secondes = 20) {
   }
   return [IntPtr]::Zero
 }
+function Explorateur-Sur([string]$chemin) {
+  # fenêtre de l'Explorateur déjà ouverte sur ce dossier ? (via Shell.Application, plus fiable que le titre)
+  try {
+    foreach ($w in (New-Object -ComObject Shell.Application).Windows()) {
+      try { if ($w.Document.Folder.Self.Path -eq $chemin) { return [IntPtr]$w.HWND } } catch {}
+    }
+  } catch {}
+  return [IntPtr]::Zero
+}
+function Attendre-Explorateur([string]$chemin, [int]$secondes = 15) {
+  $fin = (Get-Date).AddSeconds($secondes)
+  while ((Get-Date) -lt $fin) {
+    $h = Explorateur-Sur $chemin
+    if ($h -ne [IntPtr]::Zero) { return $h }
+    Start-Sleep -Milliseconds 400
+  }
+  return [IntPtr]::Zero
+}
 function Placer([IntPtr]$h, [int]$x, [int]$y, [int]$l, [int]$ht) {
   if ($h -eq [IntPtr]::Zero) { return }
   [void][Fenetres]::ShowWindow($h, 9)          # 9 = restaurer (sort du plein écran / de la réduction)
@@ -113,15 +132,23 @@ if ([Fenetres]::ParTitre($titre) -eq [IntPtr]::Zero) {
   Start-Process -FilePath "powershell.exe" -ArgumentList @("-NoExit", "-NoLogo", "-Command", $cmd) -WorkingDirectory $Projet
 }
 
-# ---- Rangement : moitié haute partagée Claude | FileZilla, terminal en bas sur toute la largeur ----
+# ---- 4. Explorateur de fichiers sur newsite\dist ----
+$dist = Join-Path $Projet "newsite\dist"
+if (-not (Test-Path $dist)) { $dist = Join-Path $Projet "newsite" }
+$dist = (Resolve-Path -LiteralPath $dist).Path
+if ((Explorateur-Sur $dist) -eq [IntPtr]::Zero) { Start-Process -FilePath "explorer.exe" -ArgumentList ('"' + $dist + '"') }
+
+# ---- Rangement : en haut Claude | FileZilla, en bas terminal | Explorateur ----
 $zone = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 $hautH = [int]($zone.Height * $PartHaut); $demi = [int]($zone.Width / 2)
 
 $hClaude   = Attendre-Fenetre @("claude")
 $hFileZilla = Attendre-Fenetre @("filezilla")
 $hTerminal  = Attendre-Titre $titre
+$hExplorateur = Attendre-Explorateur $dist
 
 Placer $hClaude    $zone.X             $zone.Y              $demi                 $hautH
 Placer $hFileZilla ($zone.X + $demi)   $zone.Y              ($zone.Width - $demi) $hautH
-Placer $hTerminal  $zone.X             ($zone.Y + $hautH)   $zone.Width           ($zone.Height - $hautH)
+Placer $hTerminal    $zone.X           ($zone.Y + $hautH)   $demi                 ($zone.Height - $hautH)
+Placer $hExplorateur ($zone.X + $demi) ($zone.Y + $hautH)   ($zone.Width - $demi) ($zone.Height - $hautH)
 if ($hTerminal -ne [IntPtr]::Zero) { [void][Fenetres]::SetForegroundWindow($hTerminal) }
