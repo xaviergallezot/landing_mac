@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Journées Portes Ouvertes — 12 & 13 décembre — Method Acting Center Paris</title>
-<meta name="description" content="Journées Portes Ouvertes gratuites les 12 & 13 décembre à Paris, pour la rentrée de janvier : ateliers immersifs d'acting, scénario et réalisation. Réservez vos ateliers en ligne.">
+<title>Journées Portes Ouvertes — 20 & 21 mars 2027 — Method Acting Center Paris</title>
+<meta name="description" content="Journées Portes Ouvertes gratuites les 20 & 21 mars 2027 à Paris : ateliers immersifs d'acting, de scénario et de réalisation. Réservez vos ateliers en ligne.">
 <link rel="canonical" href="https://www.methodacting.fr/jpo.html">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Method Acting Center">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.methodacting.fr/jpo.html">
-<meta property="og:title" content="Journées Portes Ouvertes — 12 & 13 décembre — Method Acting Center Paris">
-<meta property="og:description" content="Journées Portes Ouvertes gratuites les 12 & 13 décembre à Paris, pour la rentrée de janvier : ateliers immersifs d'acting, scénario et réalisation. Réservez vos ateliers en ligne.">
+<meta property="og:title" content="Journées Portes Ouvertes — 20 & 21 mars 2027 — Method Acting Center Paris">
+<meta property="og:description" content="Journées Portes Ouvertes gratuites les 20 & 21 mars 2027 à Paris : ateliers immersifs d'acting, de scénario et de réalisation. Réservez vos ateliers en ligne.">
 <meta property="og:image" content="https://www.methodacting.fr/uploads/etreinte-emotion-scene-a-deux-method-acting-center.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Journées Portes Ouvertes — 12 & 13 décembre — Method Acting Center Paris">
-<meta name="twitter:description" content="Journées Portes Ouvertes gratuites les 12 & 13 décembre à Paris, pour la rentrée de janvier : ateliers immersifs d'acting, scénario et réalisation. Réservez vos ateliers en ligne.">
+<meta name="twitter:title" content="Journées Portes Ouvertes — 20 & 21 mars 2027 — Method Acting Center Paris">
+<meta name="twitter:description" content="Journées Portes Ouvertes gratuites les 20 & 21 mars 2027 à Paris : ateliers immersifs d'acting, de scénario et de réalisation. Réservez vos ateliers en ligne.">
 <meta name="twitter:image" content="https://www.methodacting.fr/uploads/etreinte-emotion-scene-a-deux-method-acting-center.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -564,6 +564,18 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .plan-foot{ display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; padding-top:8px; }
 .pay-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px 40px; background:#faf8f4; border:1px solid var(--line); border-radius:22px; padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px); font-size:15px; line-height:1.6; color:var(--muted); }
 .pay-strip strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:14px; color:var(--ink); }
+/* rentrée décalée (page Inscription) : étapes numérotées + détail du tarif */
+.tag--blue{ color:#2e6da4; background:rgba(46,109,164,.08); }
+.rentree-steps{ list-style:none; margin:0; padding:0; counter-reset:rs; display:flex; flex-direction:column; gap:16px; }
+.rentree-steps li{ counter-increment:rs; position:relative; padding-left:46px; display:flex; flex-direction:column; gap:4px; }
+.rentree-steps li::before{ content:counter(rs); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--red); color:#fff; font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.rentree-steps--blue li::before{ background:#2e6da4; }
+.rentree-steps strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.5px; font-size:16px; line-height:1.3; color:var(--ink); }
+.rentree-steps span{ color:var(--muted); font-size:15px; line-height:1.6; }
+.price-lines{ margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+.price-lines div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.price-lines dt{ color:var(--onlight); }
+.price-lines dd{ margin:0; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.5px; color:var(--ink); white-space:nowrap; }
 /* à la carte (fond sombre) */
 .carte{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px; }
 .carte-item{ display:flex; flex-direction:column; background:var(--darkcard); border:1px solid rgba(244,241,236,.14); border-radius:22px; overflow:hidden; color:var(--ondark); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
@@ -600,7 +612,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .hero-fun .sticker::before{ content:""; position:absolute; top:-9px; left:50%; width:44px; height:16px; background:rgba(224,38,31,.85); transform:translateX(-50%) rotate(-6deg); border-radius:2px; }
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/jpo.html#webpage","url":"https://www.methodacting.fr/jpo.html","name":"Journées Portes Ouvertes — 12 & 13 décembre — Method Acting Center Paris","description":"Journées Portes Ouvertes gratuites les 12 & 13 décembre à Paris, pour la rentrée de janvier : ateliers immersifs d'acting, scénario et réalisation. Réservez vos ateliers en ligne.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/etreinte-emotion-scene-a-deux-method-acting-center.jpg"},{"@type":"Event","name":"Journées Portes Ouvertes — Method Acting Center","startDate":"2026-12-12","endDate":"2026-12-13","url":"https://www.methodacting.fr/jpo.html","description":"Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles, avant la rentrée décalée de janvier 2027.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/jpo.html"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/jpo.html#webpage","url":"https://www.methodacting.fr/jpo.html","name":"Journées Portes Ouvertes — 20 & 21 mars 2027 — Method Acting Center Paris","description":"Journées Portes Ouvertes gratuites les 20 & 21 mars 2027 à Paris : ateliers immersifs d'acting, de scénario et de réalisation. Réservez vos ateliers en ligne.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/etreinte-emotion-scene-a-deux-method-acting-center.jpg"},{"@type":"Event","name":"Journées Portes Ouvertes — Method Acting Center","startDate":"2027-03-20","endDate":"2027-03-21","url":"https://www.methodacting.fr/jpo.html","description":"Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/jpo.html"}}]}</script>
 </head>
 <body>
 <div class="topbar">
@@ -639,8 +651,8 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       <span class="kicker">Journées Portes Ouvertes &middot; Paris 13ᵉ &middot; Gratuit</span>
       <h1 class="h-lg">Venez vivre<br>la <span class="outline">Méthode.</span></h1>
       <div class="mt-m" style="display:flex; flex-direction:column; align-items:flex-start; gap:12px">
-        <span class="date-badge">12 &amp; 13 décembre 2026</span>
-        <span style="font-family:'Oswald',sans-serif; font-size:clamp(16px,1.6vw,19px); font-weight:500; color:var(--ink); letter-spacing:.3px">Un week-end &middot; pour la rentrée décalée de janvier 2027 &middot; dans nos locaux, Paris 13ᵉ</span>
+        <span class="date-badge">20 &amp; 21 mars 2027</span>
+        <span style="font-family:'Oswald',sans-serif; font-size:clamp(16px,1.6vw,19px); font-weight:500; color:var(--ink); letter-spacing:.3px">Un week-end d&rsquo;ateliers gratuits &middot; dans nos locaux, Paris 13ᵉ</span>
       </div>
       <p class="lead mt-m">Nos Portes Ouvertes ne sont pas une simple visite&nbsp;: ce sont de véritables <strong style="color:var(--ink)">journées d&rsquo;ateliers immersifs</strong>. Vous testez directement notre pédagogie &mdash; acting, scénario, réalisation &mdash; en conditions réelles.</p>
       <div class="btn-row mt-l">
@@ -657,8 +669,8 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 <!-- Bandeau mots-clés -->
 <div class="kw-marquee" aria-hidden="true">
   <div class="kw-track">
-    <span>Journées Portes Ouvertes &middot; Gratuit &middot; Ateliers immersifs &middot; Acting &middot; Scénario &middot; Réalisation &middot; Émotion &middot; <span class="hl">Venez vivre la Méthode</span> &middot; 12 &amp; 13 décembre &middot; Sans engagement &middot;&nbsp;</span>
-    <span>Journées Portes Ouvertes &middot; Gratuit &middot; Ateliers immersifs &middot; Acting &middot; Scénario &middot; Réalisation &middot; Émotion &middot; <span class="hl">Venez vivre la Méthode</span> &middot; 12 &amp; 13 décembre &middot; Sans engagement &middot;&nbsp;</span>
+    <span>Journées Portes Ouvertes &middot; Gratuit &middot; Ateliers immersifs &middot; Acting &middot; Scénario &middot; Réalisation &middot; Émotion &middot; <span class="hl">Venez vivre la Méthode</span> &middot; 20 &amp; 21 mars &middot; Sans engagement &middot;&nbsp;</span>
+    <span>Journées Portes Ouvertes &middot; Gratuit &middot; Ateliers immersifs &middot; Acting &middot; Scénario &middot; Réalisation &middot; Émotion &middot; <span class="hl">Venez vivre la Méthode</span> &middot; 20 &amp; 21 mars &middot; Sans engagement &middot;&nbsp;</span>
   </div>
 </div>
 
@@ -681,7 +693,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       <div class="atelier-cards">
         <div class="card" style="--seg:#E0261F"><span class="tag">Travail Émotionnel</span><h3 class="h-sm">Faire jaillir de vraies émotions</h3><p>La base de l&rsquo;acting&nbsp;: aller chercher en vous &mdash; votre vécu, votre imaginaire &mdash; pour ressentir <em>pour de vrai</em>. Bien guidé(e), vous serez surpris(e) de la puissance de vos émotions&hellip; et vous apprendrez aussi à en ressortir.</p></div>
         <div class="card" style="--seg:#14120F"><span class="tag">Travail de Scène</span><h3 class="h-sm">Donner vie à un texte</h3><p>Comprenez comment un texte prend vie &mdash; jamais en le récitant, mais en croyant à la situation. Changez une circonstance, et entendez le ton, la diction et l&rsquo;émotion se transformer d&rsquo;eux-mêmes.</p></div>
-        <div class="card" style="--seg:#B8842E"><span class="tag">Improvisation</span><h3 class="h-sm">Inventer dans l&rsquo;instant</h3><p>Sans texte ni filet&nbsp;: développez votre spontanéité, votre écoute et votre présence. L&rsquo;impro réveille l&rsquo;instinct de l&rsquo;acteur et fait tomber les dernières barrières &mdash; on y prend vite goût.</p><p class="note mt-s"><strong>En semaine</strong>&nbsp;: vous intégrez le cours d&rsquo;Improvisation du vendredi 11 décembre, 10h&ndash;13h, comme un cours d&rsquo;essai.</p></div>
+        <div class="card" style="--seg:#B8842E"><span class="tag">Improvisation</span><h3 class="h-sm">Inventer dans l&rsquo;instant</h3><p>Sans texte ni filet&nbsp;: développez votre spontanéité, votre écoute et votre présence. L&rsquo;impro réveille l&rsquo;instinct de l&rsquo;acteur et fait tomber les dernières barrières &mdash; on y prend vite goût.</p><p class="note mt-s"><strong>En semaine</strong>&nbsp;: vous intégrez le cours d&rsquo;Improvisation, avant le week-end (date et horaire communiqués prochainement).</p></div>
       </div>
     </div>
 
@@ -696,7 +708,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         </div>
       </div>
       <div class="atelier-cards">
-        <div class="card"><span class="tag">Acting Amateur</span><h3 class="h-sm">Oser vous libérer</h3><p>Un atelier ludique pour vous lâcher, dépasser la peur du ridicule et oser vous mettre en scène. Beaucoup y prennent goût&hellip; et continuent.</p><p class="note mt-s"><strong>En semaine</strong>&nbsp;: vous intégrez le cours d&rsquo;Acting Amateur du mercredi 9 décembre, 19h30&ndash;22h30, comme un cours d&rsquo;essai.</p></div>
+        <div class="card"><span class="tag">Acting Amateur</span><h3 class="h-sm">Oser vous libérer</h3><p>Un atelier ludique pour vous lâcher, dépasser la peur du ridicule et oser vous mettre en scène. Beaucoup y prennent goût&hellip; et continuent.</p><p class="note mt-s"><strong>En semaine</strong>&nbsp;: vous intégrez le cours d&rsquo;Acting Amateur, avant le week-end (date et horaire communiqués prochainement).</p></div>
       </div>
     </div>
 
@@ -738,34 +750,18 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     <div data-reveal style="max-width:60ch"><span class="kicker">Le planning</span><h2 class="h-md">Le planning<br>des Portes Ouvertes</h2>
       <p class="lead mt-m">Chaque atelier est réservable indépendamment&nbsp;: composez votre parcours sur le week-end, et rejoignez si vous le souhaitez un cours de la semaine.</p></div>
 
+    <!-- TODO(Rami) : horaires des JPO de mars non confirmés (planning probablement identique à décembre) ; dates des cours de la semaine à confirmer -->
     <div class="grid grid-2 mt-l">
       <div class="sch-day" data-reveal>
-        <div class="sch-head">Samedi 12 décembre</div>
-        <div class="sch-slot"><span class="sch-time">13h &ndash; 15h</span><div class="sch-block sch-emo">Travail Émotionnel<small>Faire jaillir de vraies émotions</small></div></div>
-        <div class="sch-slot"><span class="sch-time">15h30 &ndash; 17h30</span><div class="sch-block sch-scene">Travail de Scène<small>Donner vie à un texte</small></div></div>
-        <div class="sch-slot"><span class="sch-time">18h &ndash; 20h</span><div class="sch-block sch-srda">Scénario, Réalisation &amp; Direction d&rsquo;acteurs<small>Écrire &amp; réaliser vos films</small></div></div>
+        <div class="sch-head">Samedi 20 &amp; dimanche 21 mars</div>
+        <div class="sch-slot"><span class="sch-time">Horaires communiqués prochainement</span><div class="sch-block sch-emo">Travail Émotionnel<small>Faire jaillir de vraies émotions</small></div><div class="sch-block sch-scene">Travail de Scène<small>Donner vie à un texte</small></div><div class="sch-block sch-srda">Scénario, Réalisation &amp; Direction d&rsquo;acteurs<small>Écrire &amp; réaliser vos films</small></div><div class="sch-block sch-en">Acting in English<small>Jouer vrai, en anglais</small></div></div>
       </div>
       <div class="sch-day" data-reveal>
-        <div class="sch-head">Dimanche 13 décembre</div>
-        <div class="sch-slot"><span class="sch-time">13h &ndash; 15h</span><div class="sch-block sch-emo">Travail Émotionnel<small>Faire jaillir de vraies émotions</small></div></div>
-        <div class="sch-slot"><span class="sch-time">15h30 &ndash; 17h30</span><div class="sch-block sch-scene">Travail de Scène<small>Donner vie à un texte</small></div></div>
-        <div class="sch-slot"><span class="sch-time">18h &ndash; 20h</span><div class="sch-block sch-en">Acting in English<small>Jouer vrai, en anglais</small></div></div>
+        <div class="sch-head">En semaine, avant le week-end</div>
+        <div class="sch-slot"><span class="sch-time">Dates et horaires communiqués prochainement</span><div class="sch-block sch-amateur">Acting Amateur<small>Oser vous libérer</small></div><div class="sch-block sch-impro">Improvisation<small>Inventer dans l&rsquo;instant</small></div></div>
       </div>
     </div>
-    <div class="mt-l" data-reveal>
-      <h3 class="h-sm">Avant le week-end&nbsp;: intégrez un cours de la semaine</h3>
-      <p class="mt-s" style="color:var(--muted); max-width:72ch">L&rsquo;Improvisation et l&rsquo;Acting Amateur se découvrent directement dans le cours hebdomadaire, avec les élèves, comme un cours d&rsquo;essai.</p>
-      <div class="grid grid-2 mt-m">
-        <div class="sch-day">
-          <div class="sch-head">Mercredi 9 décembre</div>
-          <div class="sch-slot"><span class="sch-time">19h30 &ndash; 22h30</span><div class="sch-block sch-amateur">Acting Amateur<small>Oser vous libérer</small></div></div>
-        </div>
-        <div class="sch-day">
-          <div class="sch-head">Vendredi 11 décembre</div>
-          <div class="sch-slot"><span class="sch-time">10h &ndash; 13h</span><div class="sch-block sch-impro">Improvisation<small>Inventer dans l&rsquo;instant</small></div></div>
-        </div>
-      </div>
-    </div>
+    <p class="note mt-m" data-reveal>Les horaires des Portes Ouvertes de mars seront publiés ici dès qu&rsquo;ils seront fixés. Réservez dès maintenant vos ateliers&nbsp;: nous vous confirmons chaque créneau par email.</p>
     <div class="sch-legend" data-reveal>
       <span><i style="background:#E0261F"></i> Travail Émotionnel</span>
       <span><i style="background:#14120F"></i> Travail de Scène</span>
@@ -823,7 +819,8 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <form id="jpo-form" class="form" novalidate>
           <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="field">
-            <label>Vos ateliers &middot; choisissez votre créneau</label>
+            <label>Vos ateliers &middot; choisissez votre jour</label>
+            <p class="note" style="margin:0">Horaires communiqués prochainement&nbsp;: nous vous confirmons le créneau par email.</p>
             <div id="jpo-list" class="stack gap-s"></div>
             <div id="jpo-recap" class="book-recap" style="margin-top:6px">Aucun atelier sélectionné pour l’instant.</div>
           </div>
@@ -1075,15 +1072,16 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
   }
 
   /* ---- formulaire d'inscription JPO (ateliers + créneaux) ---- */
-  /* JPO de décembre (rentrée de janvier 2027) : week-end des 12 & 13 décembre, plus deux cours
-     de la semaine ouverts comme des cours d'essai (Acting Amateur le 9, Improvisation le 11). */
+  /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
+     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     dates des cours de la semaine à confirmer. */
   var JPO_ATELIERS = [
-    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 12 déc. · 13h–15h","Dimanche 13 déc. · 13h–15h"] },
-    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 12 déc. · 15h30–17h30","Dimanche 13 déc. · 15h30–17h30"] },
-    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 12 déc. · 18h–20h"] },
-    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Dimanche 13 déc. · 18h–20h"] },
-    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["Mercredi 9 déc. · 19h30–22h30"] },
-    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["Vendredi 11 déc. · 10h–13h"] }
+    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
+    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date confirmée par email)"] }
   ];
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function initJpo(){
@@ -1111,7 +1109,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son créneau) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son jour) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), label=btn?btn.innerHTML:"";
       if(errBox) errBox.style.display="none";
@@ -1206,9 +1204,9 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       box.checked=true; box.dispatchEvent(new Event("change",{bubbles:true}));
       var row=box.closest(".pick"); if(row){ row.classList.add("is-prefilled"); setTimeout(function(){ row.classList.remove("is-prefilled"); }, ms||2500); }
     }
-    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|hiver2|printemps (plusieurs séparés par des virgules) */
+    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|rattrapage|printemps (hiver2 = ancien lien, gardé) (plusieurs séparés par des virgules) */
     try{
-      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", hiver2:"2e week-end", printemps:"intensif de printemps", ete:"intensif d’été"};
+      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", rattrapage:"intensif de rattrapage", hiver2:"intensif de rattrapage", printemps:"intensif de printemps", ete:"intensif d’été"};
       var q=new URLSearchParams(location.search).get("stage");
       if(q){ q.toLowerCase().split(",").forEach(function(key){ var needle=KEYS[key.trim()]; if(!needle) return;
         tick(boxes.filter(function(b){ return norm(b.value).indexOf(needle)>=0; })[0], 4000); }); }

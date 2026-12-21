@@ -152,15 +152,16 @@
   }
 
   /* ---- formulaire d'inscription JPO (ateliers + créneaux) ---- */
-  /* JPO de décembre (rentrée de janvier 2027) : week-end des 12 & 13 décembre, plus deux cours
-     de la semaine ouverts comme des cours d'essai (Acting Amateur le 9, Improvisation le 11). */
+  /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
+     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     dates des cours de la semaine à confirmer. */
   var JPO_ATELIERS = [
-    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 12 déc. · 13h–15h","Dimanche 13 déc. · 13h–15h"] },
-    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 12 déc. · 15h30–17h30","Dimanche 13 déc. · 15h30–17h30"] },
-    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 12 déc. · 18h–20h"] },
-    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Dimanche 13 déc. · 18h–20h"] },
-    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["Mercredi 9 déc. · 19h30–22h30"] },
-    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["Vendredi 11 déc. · 10h–13h"] }
+    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
+    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date confirmée par email)"] }
   ];
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function initJpo(){
@@ -188,7 +189,7 @@
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son créneau) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son jour) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), label=btn?btn.innerHTML:"";
       if(errBox) errBox.style.display="none";
@@ -283,9 +284,9 @@
       box.checked=true; box.dispatchEvent(new Event("change",{bubbles:true}));
       var row=box.closest(".pick"); if(row){ row.classList.add("is-prefilled"); setTimeout(function(){ row.classList.remove("is-prefilled"); }, ms||2500); }
     }
-    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|hiver2|printemps (plusieurs séparés par des virgules) */
+    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|rattrapage|printemps (hiver2 = ancien lien, gardé) (plusieurs séparés par des virgules) */
     try{
-      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", hiver2:"2e week-end", printemps:"intensif de printemps", ete:"intensif d’été"};
+      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", rattrapage:"intensif de rattrapage", hiver2:"intensif de rattrapage", printemps:"intensif de printemps", ete:"intensif d’été"};
       var q=new URLSearchParams(location.search).get("stage");
       if(q){ q.toLowerCase().split(",").forEach(function(key){ var needle=KEYS[key.trim()]; if(!needle) return;
         tick(boxes.filter(function(b){ return norm(b.value).indexOf(needle)>=0; })[0], 4000); }); }

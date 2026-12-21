@@ -564,6 +564,18 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .plan-foot{ display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; padding-top:8px; }
 .pay-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px 40px; background:#faf8f4; border:1px solid var(--line); border-radius:22px; padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px); font-size:15px; line-height:1.6; color:var(--muted); }
 .pay-strip strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:14px; color:var(--ink); }
+/* rentrée décalée (page Inscription) : étapes numérotées + détail du tarif */
+.tag--blue{ color:#2e6da4; background:rgba(46,109,164,.08); }
+.rentree-steps{ list-style:none; margin:0; padding:0; counter-reset:rs; display:flex; flex-direction:column; gap:16px; }
+.rentree-steps li{ counter-increment:rs; position:relative; padding-left:46px; display:flex; flex-direction:column; gap:4px; }
+.rentree-steps li::before{ content:counter(rs); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--red); color:#fff; font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.rentree-steps--blue li::before{ background:#2e6da4; }
+.rentree-steps strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.5px; font-size:16px; line-height:1.3; color:var(--ink); }
+.rentree-steps span{ color:var(--muted); font-size:15px; line-height:1.6; }
+.price-lines{ margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+.price-lines div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.price-lines dt{ color:var(--onlight); }
+.price-lines dd{ margin:0; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.5px; color:var(--ink); white-space:nowrap; }
 /* à la carte (fond sombre) */
 .carte{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px; }
 .carte-item{ display:flex; flex-direction:column; background:var(--darkcard); border:1px solid rgba(244,241,236,.14); border-radius:22px; overflow:hidden; color:var(--ondark); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
@@ -600,7 +612,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .hero-fun .sticker::before{ content:""; position:absolute; top:-9px; left:50%; width:44px; height:16px; background:rgba(224,38,31,.85); transform:translateX(-50%) rotate(-6deg); border-radius:2px; }
 
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/planning#webpage","url":"https://www.methodacting.fr/planning","name":"Planning — Method Acting Center Paris","description":"Le calendrier des cours, ateliers et Journées Portes Ouvertes du Method Acting Center.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/methode-reproduire.jpg"},{"@type":"Event","name":"Journées Portes Ouvertes — Method Acting Center","startDate":"2026-12-12","endDate":"2026-12-13","url":"https://www.methodacting.fr/jpo.html","description":"Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles, avant la rentrée décalée de janvier 2027.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/jpo.html"}},{"@type":"Event","name":"Stage intensif d'hiver","startDate":"2027-01-09","endDate":"2027-01-10","url":"https://www.methodacting.fr/stages.html","description":"Stage de la rentrée décalée : exploration émotionnelle, backstory et mini-scènes. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"},{"@type":"Event","name":"Stage intensif d'hiver, 2e week-end","startDate":"2027-01-16","endDate":"2027-01-17","url":"https://www.methodacting.fr/stages.html","description":"Deuxième week-end intensif de la rentrée décalée de janvier, réservable séparément. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"},{"@type":"Event","name":"Stage Acting Caméra","startDate":"2027-02-20","endDate":"2027-02-21","url":"https://www.methodacting.fr/stages.html","description":"Adapter son jeu aux contraintes techniques d'un tournage. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"},{"@type":"Event","name":"Stage intensif de printemps","startDate":"2027-04-16","endDate":"2027-04-18","url":"https://www.methodacting.fr/stages.html","description":"Trois jours pour condenser les techniques des stages A et B. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["EducationalOrganization","LocalBusiness"],"@id":"https://www.methodacting.fr/#organization","name":"Method Acting Center","url":"https://www.methodacting.fr/","logo":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","image":"https://www.methodacting.fr/uploads/scene-a-deux-acteurs-method-acting-center.jpg","description":"École d'art dramatique et de cinéma à Paris depuis 1999 : formations d'acteur, de scénariste et de réalisateur fondées sur la Méthode (Stanislavski / Actors Studio). Note Google 4,8/5 sur 98 avis.","foundingDate":"1999","telephone":"+33607414125","email":"contact@methodacting.fr","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"},"areaServed":"Paris, France","knowsAbout":["Méthode Stanislavski","Actors Studio","formation d'acteur","écriture de scénario","réalisation","direction d'acteurs"],"sameAs":["https://www.instagram.com/method_acting_center/","https://www.youtube.com/@MethodActingCenterParis","https://www.facebook.com/MethodActingCenter","https://fr.trustpilot.com/review/methodacting.fr"],"additionalType":"https://schema.org/School","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"20:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"11:00","closes":"19:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday"],"opens":"11:00","closes":"17:00"}],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","bestRating":"5","reviewCount":"98"}},{"@type":"WebSite","@id":"https://www.methodacting.fr/#website","url":"https://www.methodacting.fr/","name":"Method Acting Center","publisher":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr"},{"@type":"WebPage","@id":"https://www.methodacting.fr/planning#webpage","url":"https://www.methodacting.fr/planning","name":"Planning — Method Acting Center Paris","description":"Le calendrier des cours, ateliers et Journées Portes Ouvertes du Method Acting Center.","isPartOf":{"@id":"https://www.methodacting.fr/#website"},"about":{"@id":"https://www.methodacting.fr/#organization"},"inLanguage":"fr","primaryImageOfPage":"https://www.methodacting.fr/uploads/methode-reproduire.jpg"},{"@type":"Event","name":"Journées Portes Ouvertes — Method Acting Center","startDate":"2027-03-20","endDate":"2027-03-21","url":"https://www.methodacting.fr/jpo.html","description":"Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/jpo.html"}},{"@type":"Event","name":"Stage intensif d'hiver","startDate":"2027-01-09","endDate":"2027-01-10","url":"https://www.methodacting.fr/stages.html","description":"16 h (2 × 8 h) : les bases de la Méthode et le travail de scène. Ouvert à tous, sans engagement ; il rattrape aussi la semaine intensive de début d'année pour la rentrée décalée.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","offers":{"@type":"Offer","price":"230","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/stages.html"}},{"@type":"Event","name":"Stage intensif de rattrapage","startDate":"2027-01-16","endDate":"2027-01-17","url":"https://www.methodacting.fr/stages.html","description":"16 h pour rattraper le premier trimestre de la formation Acting : exploration, backstory et scènes 1. Ouvert à tous, sans engagement.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg","offers":{"@type":"Offer","price":"230","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://www.methodacting.fr/stages.html"}},{"@type":"Event","name":"Stage Acting Caméra","startDate":"2027-02-20","endDate":"2027-02-21","url":"https://www.methodacting.fr/stages.html","description":"Adapter son jeu aux contraintes techniques d'un tournage. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"},{"@type":"Event","name":"Stage intensif de printemps","startDate":"2027-04-16","endDate":"2027-04-18","url":"https://www.methodacting.fr/stages.html","description":"Trois jours pour condenser les techniques des stages A et B. Tarif sur demande.","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","location":{"@type":"Place","name":"Method Acting Center","address":{"@type":"PostalAddress","streetAddress":"93 avenue d'Italie","postalCode":"75013","addressLocality":"Paris","addressCountry":"FR"}},"organizer":{"@id":"https://www.methodacting.fr/#organization"},"image":"https://www.methodacting.fr/uploads/scene-theatre-tension-acteurs-method-acting-center.jpg"}]}</script>
 </head>
 <body>
 <div class="topbar">
@@ -764,7 +776,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
           <div class="tl-body">
             <span class="tl-cat">Stage intensif</span>
             <h3>Stage intensif d&rsquo;hiver</h3>
-            <p>Le stage de la rentrée décalée, pour se mettre à niveau. Tarif sur demande.</p>
+            <p>16&nbsp;h pour les bases de la Méthode et le travail de scène. Ouvert à tous, sans engagement. 230&nbsp;€.</p>
             <a class="pill" href="stages.html?stage=hiver#reservation">Réserver &rarr;</a>
           </div>
         </article>
@@ -775,9 +787,9 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
           <div class="tl-date"><span class="tl-day">16 &amp; 17</span><span class="tl-month">janv. 2027</span></div>
           <div class="tl-body">
             <span class="tl-cat">Stage intensif</span>
-            <h3>Stage intensif d&rsquo;hiver &middot; 2<sup>e</sup> week-end</h3>
-            <p>Le deuxième week-end intensif de la rentrée décalée, réservable séparément. Tarif sur demande.</p>
-            <a class="pill" href="stages.html?stage=hiver2#reservation">Réserver &rarr;</a>
+            <h3>Stage intensif de rattrapage</h3>
+            <p>16&nbsp;h pour rattraper le premier trimestre. Ouvert à tous, sans engagement. 230&nbsp;€.</p>
+            <a class="pill" href="stages.html?stage=rattrapage#reservation">Réserver &rarr;</a>
           </div>
         </article>
       </li>
@@ -793,15 +805,15 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
           </div>
         </article>
       </li>
-      <li class="tl-item tl-jpo" data-start="2027-03-19" data-end="2027-03-21">
+      <li class="tl-item tl-jpo" data-start="2027-03-20" data-end="2027-03-21">
         <div class="tl-dot"></div>
         <article class="tl-card">
-          <div class="tl-date"><span class="tl-day">19 &rarr; 21</span><span class="tl-month">mars 2027</span></div>
+          <div class="tl-date"><span class="tl-day">20 &amp; 21</span><span class="tl-month">mars 2027</span></div>
           <div class="tl-body">
             <span class="tl-cat">Portes Ouvertes</span>
             <h3>Journées Portes Ouvertes &mdash; printemps</h3>
-            <p>Trois jours d&rsquo;ateliers gratuits pour découvrir l&rsquo;école.</p>
-            <a class="pill" href="contact.html">Être prévenu(e) &rarr;</a>
+            <p>Un week-end d&rsquo;ateliers gratuits pour découvrir l&rsquo;école, et deux cours de la semaine ouverts aux visiteurs. Horaires communiqués prochainement.</p>
+            <a class="pill" href="jpo.html#inscription">Réserver mes ateliers &rarr;</a>
           </div>
         </article>
       </li>
@@ -881,9 +893,9 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
             </tr>
             <tr>
               <td><strong>Portes Ouvertes — Printemps</strong></td>
-              <td>19, 20 &amp; 21 mars 2027</td>
+              <td>20 &amp; 21 mars 2027</td>
               <td>Method Acting Center, Paris 13ᵉ</td>
-              <td><a class="pill" href="contact.html">Être prévenu(e)</a></td>
+              <td><a class="pill" href="jpo.html">Réserver</a></td>
             </tr>
             <tr>
               <td><strong>Portes Ouvertes — Rentrée 2027</strong></td>
@@ -909,7 +921,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <div class="card"><span class="kicker">Semaine intensive</span><h3 class="h-sm mt-s">21 &rarr; 27 sept. 2026</h3><p>Acting &amp; Scénario. Horaires et jours selon les groupes &mdash; planning détaillé à venir.</p></div>
         <div class="card"><span class="kicker">Début des ateliers</span><h3 class="h-sm mt-s">Lundi 28 sept. 2026</h3><p>Démarrage des ateliers hebdomadaires.</p></div>
         <div class="card"><span class="kicker">Fin des ateliers</span><h3 class="h-sm mt-s">Vendredi 2 juillet 2027</h3><p>Clôture de l&rsquo;année, pour toutes les formations.</p></div>
-        <div class="card"><span class="kicker">Rentrée décalée</span><h3 class="h-sm mt-s">Dès le 4 janv. 2027</h3><p>Une seconde rentrée, du 4 janvier au 2 juillet 2027, avec deux week-ends intensifs les 9 &amp; 10 et 16 &amp; 17 janvier pour se mettre à niveau.</p></div>
+        <div class="card"><span class="kicker">Rentrée décalée</span><h3 class="h-sm mt-s">Dès le 4 janv. 2027</h3><p>Une seconde rentrée, du 4 janvier au 2 juillet 2027, avec le stage intensif d&rsquo;hiver (9 &amp; 10 janvier) et le stage intensif de rattrapage (16 &amp; 17 janvier) pour se mettre à niveau.</p></div>
       </div>
       <div class="table-wrap mt-l">
         <table class="grid-table">
@@ -943,7 +955,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
             <tr><td><strong>Stage Scénario, Réalisation &amp; Direction d&rsquo;acteurs</strong></td><td>7 &amp; 8 novembre 2026</td><td><a class="pill" href="stages.html#weekend">Infos</a></td></tr>
             <tr><td><strong>Stage B</strong> &mdash; Approche d&rsquo;une scène</td><td>14 &amp; 15 novembre 2026</td><td><a class="pill" href="stages.html#weekend">Infos</a></td></tr>
             <tr><td><strong>Stage intensif d&rsquo;hiver</strong> &mdash; rentrée décalée</td><td>9 &amp; 10 janvier 2027</td><td><a class="pill" href="stages.html#intensifs">Infos</a></td></tr>
-            <tr><td><strong>Stage intensif d&rsquo;hiver, 2<sup>e</sup> week-end</strong> &mdash; rentrée décalée</td><td>16 &amp; 17 janvier 2027</td><td><a class="pill" href="stages.html#intensifs">Infos</a></td></tr>
+            <tr><td><strong>Stage intensif de rattrapage</strong> &mdash; rentrée décalée</td><td>16 &amp; 17 janvier 2027</td><td><a class="pill" href="stages.html#intensifs">Infos</a></td></tr>
             <tr><td><strong>Stage Acting Caméra</strong></td><td>20 &amp; 21 février 2027</td><td><a class="pill" href="stages.html#weekend">Infos</a></td></tr>
             <tr><td><strong>Stage intensif de printemps</strong></td><td>16, 17 &amp; 18 avril 2027</td><td><a class="pill" href="stages.html#intensifs">Infos</a></td></tr>
           </tbody>
@@ -1159,15 +1171,16 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
   }
 
   /* ---- formulaire d'inscription JPO (ateliers + créneaux) ---- */
-  /* JPO de décembre (rentrée de janvier 2027) : week-end des 12 & 13 décembre, plus deux cours
-     de la semaine ouverts comme des cours d'essai (Acting Amateur le 9, Improvisation le 11). */
+  /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
+     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     dates des cours de la semaine à confirmer. */
   var JPO_ATELIERS = [
-    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 12 déc. · 13h–15h","Dimanche 13 déc. · 13h–15h"] },
-    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 12 déc. · 15h30–17h30","Dimanche 13 déc. · 15h30–17h30"] },
-    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 12 déc. · 18h–20h"] },
-    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Dimanche 13 déc. · 18h–20h"] },
-    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["Mercredi 9 déc. · 19h30–22h30"] },
-    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["Vendredi 11 déc. · 10h–13h"] }
+    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
+    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date confirmée par email)"] }
   ];
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function initJpo(){
@@ -1195,7 +1208,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son créneau) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son jour) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), label=btn?btn.innerHTML:"";
       if(errBox) errBox.style.display="none";
@@ -1290,9 +1303,9 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       box.checked=true; box.dispatchEvent(new Event("change",{bubbles:true}));
       var row=box.closest(".pick"); if(row){ row.classList.add("is-prefilled"); setTimeout(function(){ row.classList.remove("is-prefilled"); }, ms||2500); }
     }
-    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|hiver2|printemps (plusieurs séparés par des virgules) */
+    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|rattrapage|printemps (hiver2 = ancien lien, gardé) (plusieurs séparés par des virgules) */
     try{
-      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", hiver2:"2e week-end", printemps:"intensif de printemps", ete:"intensif d’été"};
+      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", rattrapage:"intensif de rattrapage", hiver2:"intensif de rattrapage", printemps:"intensif de printemps", ete:"intensif d’été"};
       var q=new URLSearchParams(location.search).get("stage");
       if(q){ q.toLowerCase().split(",").forEach(function(key){ var needle=KEYS[key.trim()]; if(!needle) return;
         tick(boxes.filter(function(b){ return norm(b.value).indexOf(needle)>=0; })[0], 4000); }); }

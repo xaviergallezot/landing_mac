@@ -41,8 +41,8 @@ def inline(page):
 PAGES = [
     ("index",       "index.html",       "Method Acting Center — Devenir Acteur, Scénariste ou Réalisateur à Paris",
      "École de cinéma à Paris depuis 1999 : formations Acteur, Scénariste et Réalisateur autour de la Méthode (Stanislavski / Actors Studio)."),
-    ("jpo",         "jpo.html",         "Journées Portes Ouvertes — 12 & 13 décembre — Method Acting Center Paris",
-     "Journées Portes Ouvertes gratuites les 12 & 13 décembre à Paris, pour la rentrée de janvier : ateliers immersifs d'acting, scénario et réalisation. Réservez vos ateliers en ligne."),
+    ("jpo",         "jpo.html",         "Journées Portes Ouvertes — 20 & 21 mars 2027 — Method Acting Center Paris",
+     "Journées Portes Ouvertes gratuites les 20 & 21 mars 2027 à Paris : ateliers immersifs d'acting, de scénario et de réalisation. Réservez vos ateliers en ligne."),
     ("acting",        "acting.html",        "Formation Acting — Devenir Acteur — Method Acting Center Paris",
      "Formation Acting : apprenez à jouer vrai avec la Méthode (Stanislavski / Actors Studio). Déclencher, maîtriser et reproduire de vraies émotions face caméra."),
     ("scenario-real", "scenario-real.html", "Scénario, Réalisation & Direction d'acteurs — Method Acting Center Paris",
@@ -135,14 +135,14 @@ def jsonld(slug, out, title, desc):
     if slug == "scenario-real":
         graph.append(course("Formation Scénario, Réalisation & Direction d'acteurs", "Programme sur 2 années : écriture, réalisation et direction d'acteurs, sessions le week-end, atelier d'acting hebdomadaire inclus.", url, 350, "26 samedis de 8 h en 1re année, 24 dimanches de 5 h en 2e année"))
     if slug in ("jpo", "index", "planning"):
-        graph.append(event("Journées Portes Ouvertes — Method Acting Center", "2026-12-12", "2026-12-13", SITE + "/jpo.html", "Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles, avant la rentrée décalée de janvier 2027."))
+        graph.append(event("Journées Portes Ouvertes — Method Acting Center", "2027-03-20", "2027-03-21", SITE + "/jpo.html", "Un week-end d'ateliers gratuits d'acting, de scénario et de réalisation pour vivre la Méthode en conditions réelles."))
     if slug in ("stages", "planning"):
         graph += [
             event("Stage A — Initiation à la Méthode", "2026-10-17", "2026-10-18", stages_url, "Deux jours pour découvrir les bases du travail émotionnel avec les outils de la Méthode Stanislavski.", 160),
             event("Stage Scénario, Réalisation & Direction d'acteurs", "2026-11-07", "2026-11-08", stages_url, "Introduction aux techniques d'écriture, de réalisation et de direction d'acteurs du Method Acting Center.", 160),
             event("Stage B — Approche d'une scène", "2026-11-14", "2026-11-15", stages_url, "Donner vie à un texte sans le réciter et infuser ses émotions dans une scène écrite.", 160),
-            {"@type": "Event", "name": "Stage intensif d'hiver", "startDate": "2027-01-09", "endDate": "2027-01-10", "url": stages_url, "description": "Stage de la rentrée décalée : exploration émotionnelle, backstory et mini-scènes. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
-            {"@type": "Event", "name": "Stage intensif d'hiver, 2e week-end", "startDate": "2027-01-16", "endDate": "2027-01-17", "url": stages_url, "description": "Deuxième week-end intensif de la rentrée décalée de janvier, réservable séparément. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
+            event("Stage intensif d'hiver", "2027-01-09", "2027-01-10", stages_url, "16 h (2 × 8 h) : les bases de la Méthode et le travail de scène. Ouvert à tous, sans engagement ; il rattrape aussi la semaine intensive de début d'année pour la rentrée décalée.", 230),
+            event("Stage intensif de rattrapage", "2027-01-16", "2027-01-17", stages_url, "16 h pour rattraper le premier trimestre de la formation Acting : exploration, backstory et scènes 1. Ouvert à tous, sans engagement.", 230),
             {"@type": "Event", "name": "Stage Acting Caméra", "startDate": "2027-02-20", "endDate": "2027-02-21", "url": stages_url, "description": "Adapter son jeu aux contraintes techniques d'un tournage. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
             {"@type": "Event", "name": "Stage intensif de printemps", "startDate": "2027-04-16", "endDate": "2027-04-18", "url": stages_url, "description": "Trois jours pour condenser les techniques des stages A et B. Tarif sur demande.", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Method Acting Center", "address": ORG["address"]}, "organizer": {"@id": ORG["@id"]}, "image": SITE + "/uploads/" + OG_IMAGES["stages"]},
         ]

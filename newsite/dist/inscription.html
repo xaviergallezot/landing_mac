@@ -564,6 +564,18 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 .plan-foot{ display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; padding-top:8px; }
 .pay-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:20px 40px; background:#faf8f4; border:1px solid var(--line); border-radius:22px; padding:clamp(22px,3vw,32px) clamp(22px,3vw,36px); font-size:15px; line-height:1.6; color:var(--muted); }
 .pay-strip strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:1px; font-size:14px; color:var(--ink); }
+/* rentrée décalée (page Inscription) : étapes numérotées + détail du tarif */
+.tag--blue{ color:#2e6da4; background:rgba(46,109,164,.08); }
+.rentree-steps{ list-style:none; margin:0; padding:0; counter-reset:rs; display:flex; flex-direction:column; gap:16px; }
+.rentree-steps li{ counter-increment:rs; position:relative; padding-left:46px; display:flex; flex-direction:column; gap:4px; }
+.rentree-steps li::before{ content:counter(rs); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--red); color:#fff; font-family:'Oswald',sans-serif; font-weight:600; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.rentree-steps--blue li::before{ background:#2e6da4; }
+.rentree-steps strong{ font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:.5px; font-size:16px; line-height:1.3; color:var(--ink); }
+.rentree-steps span{ color:var(--muted); font-size:15px; line-height:1.6; }
+.price-lines{ margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+.price-lines div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--line); font-size:15px; }
+.price-lines dt{ color:var(--onlight); }
+.price-lines dd{ margin:0; font-family:'Oswald',sans-serif; font-weight:600; letter-spacing:.5px; color:var(--ink); white-space:nowrap; }
 /* à la carte (fond sombre) */
 .carte{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:22px; }
 .carte-item{ display:flex; flex-direction:column; background:var(--darkcard); border:1px solid rgba(244,241,236,.14); border-radius:22px; overflow:hidden; color:var(--ondark); transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
@@ -646,6 +658,67 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     </div>
     <div data-reveal>
       <div class="media-frame tall"><img src="/uploads/portrait-acteur-method-acting-center.jpg" alt="Élève acteur en atelier au Method Acting Center"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RENTRÉE DÉCALÉE · JANVIER 2027 ============ -->
+<section class="section" id="rentree-decalee">
+  <div class="container">
+    <div data-reveal style="max-width:66ch">
+      <span class="kicker">Rentrée décalée &middot; janvier 2027</span>
+      <h2 class="h-md">Faites votre rentrée <span class="text-red">maintenant</span>,<br>sans attendre l&rsquo;an prochain</h2>
+      <p class="lead mt-m">Vous intégrez la formation dès janvier, avec les élèves déjà inscrits, et vous rattrapez le premier trimestre grâce à un parcours intensif sur 6&nbsp;mois. Les rentrées tardives sont acceptées jusqu&rsquo;à début février.</p>
+    </div>
+    <div class="plans mt-l">
+      <article class="plan plan--red" data-reveal>
+        <div class="plan-body">
+          <span class="tag">Formation Acting</span>
+          <h3>Rejoindre l&rsquo;Acting en janvier</h3>
+          <ol class="rentree-steps">
+            <li><strong>Stage intensif d&rsquo;hiver &middot; 9 &amp; 10 janvier 2027</strong><span>16&nbsp;h (2 &times; 8&nbsp;h). Il rattrape la semaine intensive de début d&rsquo;année&nbsp;: les bases de la Méthode et le travail de scène.</span></li>
+            <li><strong>Ateliers hebdomadaires &middot; dès la 1<sup>re</sup> semaine de janvier</strong><span>Avec les autres élèves&nbsp;: 2 ateliers de 4&nbsp;h par semaine, selon vos disponibilités.</span></li>
+            <li><strong>Stage intensif de rattrapage &middot; 16 &amp; 17 janvier 2027</strong><span>16&nbsp;h. Il rattrape le premier trimestre&nbsp;: exploration, backstory et scènes&nbsp;1.</span></li>
+          </ol>
+          <dl class="price-lines">
+            <div><dt>Frais d&rsquo;inscription</dt><dd>200&nbsp;€</dd></div>
+            <div><dt>Stage intensif d&rsquo;hiver</dt><dd>230&nbsp;€</dd></div>
+            <div><dt>Stage intensif de rattrapage</dt><dd>230&nbsp;€</dd></div>
+            <div><dt>Ateliers hebdomadaires</dt><dd>6 &times; 370&nbsp;€</dd></div>
+          </dl>
+          <!-- TODO(Rami) : durée de l'échelonnement du paiement non précisée -->
+          <div class="plan-price"><span class="plan-amount">2&nbsp;880&nbsp;€</span><span class="plan-unit">au total<br>Paiement échelonné possible</span></div>
+          <div class="plan-foot">
+            <a class="btn btn-red" href="#formulaire">Demander mon inscription en janvier</a>
+            <a class="btn btn-outline" href="stages.html#prochainement">Voir les stages d&rsquo;hiver</a>
+          </div>
+        </div>
+      </article>
+      <article class="plan plan--blue" data-reveal>
+        <div class="plan-body">
+          <span class="tag tag--blue">Formation Scénario, Réalisation &amp; Direction d&rsquo;acteurs</span>
+          <h3>Rejoindre le Scénario en janvier</h3>
+          <ol class="rentree-steps rentree-steps--blue">
+            <!-- TODO(Rami) : date exacte du « 1er week-end de janvier » à confirmer -->
+            <li><strong>Intégration dès le 1<sup>er</sup> week-end de janvier</strong><span>Vous rejoignez le groupe déjà en formation, sans attendre la rentrée suivante.</span></li>
+            <li><strong>20&nbsp;h de rattrapage en visioconférence avec David</strong><span>En parallèle, 4 cours de 5&nbsp;h avec David, fondateur du Method Acting Center&nbsp;: un condensé des notions du premier trimestre.</span></li>
+          </ol>
+          <dl class="price-lines">
+            <div><dt>Frais d&rsquo;inscription</dt><dd>200&nbsp;€</dd></div>
+            <div><dt>Ateliers de rattrapage (obligatoires)</dt><dd>350&nbsp;€</dd></div>
+            <div><dt>Ateliers</dt><dd>6 &times; 350&nbsp;€</dd></div>
+          </dl>
+          <div class="plan-price"><span class="plan-amount plan-amount--blue">2&nbsp;650&nbsp;€</span><span class="plan-unit">au total<br>Paiement échelonné possible</span></div>
+          <div class="plan-foot">
+            <a class="btn btn-red" href="#formulaire">Demander mon inscription en janvier</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="pay-strip mt-l" data-reveal>
+      <div><strong>Ouverts à tous, sans engagement</strong><br>Le stage intensif d&rsquo;hiver et le stage intensif de rattrapage se réservent seuls, sans vous engager sur l&rsquo;année.</div>
+      <div><strong>Indisponible à ces dates&nbsp;?</strong><br>Votre rentrée de janvier reste possible&nbsp;: le rattrapage se fait alors en coaching privé ou lors d&rsquo;autres stages dans l&rsquo;année.</div>
+      <div><strong>Élève du Method Acting Center</strong><br>Profitez d&rsquo;<a href="justplaycasting">1&nbsp;mois de JustPlayCasting offert</a> pour postuler aux castings pendant votre formation.</div>
     </div>
   </div>
 </section>
@@ -902,7 +975,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       <a class="card center" data-reveal href="jpo.html">
         <span class="num">◷</span>
         <h3 class="mt-s">Portes Ouvertes</h3>
-        <p>12 &amp; 13 décembre, pour la rentrée de janvier.</p>
+        <p>Prochaine session les 20 &amp; 21 mars 2027.</p>
         <span class="arrow" style="color:var(--red)">Réserver &rarr;</span>
       </a>
       <a class="card center" data-reveal href="stages.html">
@@ -1131,15 +1204,16 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
   }
 
   /* ---- formulaire d'inscription JPO (ateliers + créneaux) ---- */
-  /* JPO de décembre (rentrée de janvier 2027) : week-end des 12 & 13 décembre, plus deux cours
-     de la semaine ouverts comme des cours d'essai (Acting Amateur le 9, Improvisation le 11). */
+  /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
+     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     dates des cours de la semaine à confirmer. */
   var JPO_ATELIERS = [
-    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 12 déc. · 13h–15h","Dimanche 13 déc. · 13h–15h"] },
-    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 12 déc. · 15h30–17h30","Dimanche 13 déc. · 15h30–17h30"] },
-    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 12 déc. · 18h–20h"] },
-    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Dimanche 13 déc. · 18h–20h"] },
-    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["Mercredi 9 déc. · 19h30–22h30"] },
-    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["Vendredi 11 déc. · 10h–13h"] }
+    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Samedi 20 mars","Dimanche 21 mars"] },
+    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
+    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date confirmée par email)"] }
   ];
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function initJpo(){
@@ -1167,7 +1241,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son créneau) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son jour) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), label=btn?btn.innerHTML:"";
       if(errBox) errBox.style.display="none";
@@ -1262,9 +1336,9 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
       box.checked=true; box.dispatchEvent(new Event("change",{bubbles:true}));
       var row=box.closest(".pick"); if(row){ row.classList.add("is-prefilled"); setTimeout(function(){ row.classList.remove("is-prefilled"); }, ms||2500); }
     }
-    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|hiver2|printemps (plusieurs séparés par des virgules) */
+    /* arrivée depuis une autre page (landings…) : ?stage=a|b|scenario|camera|hiver|rattrapage|printemps (hiver2 = ancien lien, gardé) (plusieurs séparés par des virgules) */
     try{
-      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", hiver2:"2e week-end", printemps:"intensif de printemps", ete:"intensif d’été"};
+      var KEYS={a:"Stage A", b:"Stage B", scenario:"Stage Scénario", camera:"Acting Caméra", hiver:"intensif d’hiver —", rattrapage:"intensif de rattrapage", hiver2:"intensif de rattrapage", printemps:"intensif de printemps", ete:"intensif d’été"};
       var q=new URLSearchParams(location.search).get("stage");
       if(q){ q.toLowerCase().split(",").forEach(function(key){ var needle=KEYS[key.trim()]; if(!needle) return;
         tick(boxes.filter(function(b){ return norm(b.value).indexOf(needle)>=0; })[0], 4000); }); }

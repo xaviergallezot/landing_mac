@@ -56,10 +56,10 @@ s = s.replace(nav_old, nav_new)
 # ---------- 4. Hero : CTA + encart « stage à la une » ----------
 # Encart du hero : à actualiser ici pour le prochain événement (masqué automatiquement après `end`).
 HERO_EVENT = dict(
-    end="2026-11-15",
-    tag="Stage à la une &middot; 14 &amp; 15 novembre 2026",
-    title="Actors Studio B &mdash; Approche d'une scène",
-    lines=["Donnez vie à un personnage. Faites exister une scène.", "Tous niveaux &middot; Sans prérequis."],
+    end="2027-01-10",
+    tag="Stage à la une &middot; 9 &amp; 10 janvier 2027",
+    title="Stage intensif d'hiver",
+    lines=["16 h pour poser les bases de la Méthode.", "Ouvert à tous &middot; Sans engagement."],
     cta="Découvrir ce stage", href="#stage-une",
 )
 # Précédent encart (stage d'écriture des 7 & 8 novembre 2026), à réutiliser pour une prochaine session :
@@ -141,21 +141,25 @@ SESSIONS = {
                       "Gagner en naturel et en justesse pour transmettre des émotions authentiques, même dans les plans les plus rapprochés.",
                       "Développer votre aisance face à l'objectif et apprendre à mobiliser vos outils d'acteur dans les conditions du tournage."]),
  "hiv":dict(name="Stage intensif d'hiver", date="9 & 10 janvier 2027", end="2027-01-10",
-            duration="2 jours", place="Paris 13ᵉ", price="Tarif sur demande", level="", kind="Stage intensif",
-            hook="Deux jours pour aller plus loin dans votre jeu.",
-            desc="Le stage intensif d'hiver rassemble les techniques des stages Actors Studio A et B dans une expérience concentrée. Explorez vos émotions, développez votre imagination et apprenez à donner vie à des scènes grâce à un accompagnement pratique.",
+            duration="2 jours · 16 h", place="Paris 13ᵉ", price="230 €", level="Ouvert à tous · Sans engagement", kind="Stage intensif",
+            feat_photo="tournage-exterieur-foret-acteurs-method-acting-center.jpg", feat_pos="50% 40%",
+            feat_alt="Deux acteurs en tournage en extérieur, en forêt, pendant un stage du Method Acting Center",
+            hook="Deux jours pour poser les bases de la Méthode.",
+            desc="Pendant deux jours (16 h, 2 × 8 h), découvrez les bases de la Méthode et le travail de scène. Ce stage rattrape aussi la semaine intensive de début d'année pour celles et ceux qui rejoignent la formation Acting en janvier.",
             benefits_label="Ce que vous allez expérimenter",
             benefits=["Explorer vos émotions pour nourrir votre interprétation et gagner en authenticité.",
                       "Construire une scène avec votre partenaire, du travail préparatoire jusqu'à l'interprétation.",
-                      "Comprendre le sous-texte et découvrir comment donner plusieurs sens à une même réplique."]),
- "hiv2":dict(name="Stage intensif d'hiver, 2e week-end", date="16 & 17 janvier 2027", end="2027-01-17",
-            duration="2 jours", place="Paris 13ᵉ", price="Tarif sur demande", level="", kind="Stage intensif",
-            hook="Un deuxième week-end intensif en janvier.",
-            desc="Le deuxième week-end intensif de janvier, ouvert en stage. Il accompagne la rentrée décalée de la formation Acting et se réserve indépendamment du premier week-end des 9 &amp; 10 janvier.",
-            benefits_label="À savoir",
-            benefits=["Un week-end intensif ouvert en stage, réservable seul ou avec celui des 9 &amp; 10 janvier.",
-                      "Le deuxième week-end du parcours de rentrée décalée de la formation Acting.",
-                      "Programme détaillé et tarif communiqués sur demande."]),
+                      "Comprendre le sous-texte et découvrir comment donner plusieurs sens à une même réplique."],
+            reassure=("Ouvert à tous, sans engagement.",
+                      "Vous pouvez suivre ce stage seul, sans vous inscrire à la formation sur l'année.")),
+ "hiv2":dict(name="Stage intensif de rattrapage", date="16 & 17 janvier 2027", end="2027-01-17",
+            duration="2 jours · 16 h", place="Paris 13ᵉ", price="230 €", level="Ouvert à tous · Sans engagement", kind="Stage intensif",
+            hook="Deux jours pour rattraper le premier trimestre.",
+            desc="Pendant deux jours (16 h), retravaillez les notions du premier trimestre de la formation Acting : exploration, backstory et scènes 1. Il permet de rejoindre la formation en janvier, et reste ouvert à tous, sans engagement sur l'année.",
+            benefits_label="Au programme",
+            benefits=["Exploration, backstory et scènes 1 : les notions travaillées au premier trimestre.",
+                      "16 h sur le week-end, avec les coaches du Method Acting Center.",
+                      "Réservable seul, ou avec le stage intensif d'hiver des 9 & 10 janvier."]),
  "pri":dict(name="Stage intensif de printemps", date="16, 17 & 18 avril 2027", end="2027-04-18",
             duration="3 jours", place="Paris 13ᵉ", price="Tarif sur demande", level="", kind="Stage intensif",
             hook="3 jours pour donner plus de profondeur à votre jeu.",
@@ -214,7 +218,7 @@ def accordion(k, dark=False):
 '''
 
 # ---------- Stage à la une : changer FEATURED pour mettre un autre stage en avant ----------
-FEATURED = "b"
+FEATURED = "hiv"
 WEEKEND = ["sc", "b", "cam"]          # ordre des stages week-end ; les sessions passées sont retirées au build
 
 def featured(k):
@@ -291,7 +295,7 @@ SECTIONS = f'''  <!-- ============ STAGES : INTRODUCTION + STAGE À LA UNE + STA
         <p style="margin: 0; font-size: 18px; line-height: 1.75; color: #3B362F">Profitez des vacances pour vous immerger dans la pratique du jeu d'acteur. Pendant plusieurs jours, approfondissez votre technique, explorez de nouvelles facettes de votre jeu et progressez à votre rythme, accompagnés par les coaches du Method Acting Center.</p>
       </div>
       <div data-reveal style="display: flex; flex-direction: column; gap: 16px">
-{accordion("hiv", dark=True)}{accordion("hiv2", dark=True)}{accordion("pri", dark=True)}      </div>
+{"".join(accordion(k, dark=True) for k in ("hiv", "hiv2", "pri") if k != FEATURED)}      </div>
     </div>
   </section>
 
