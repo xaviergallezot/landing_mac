@@ -27,6 +27,17 @@ public static class Fenetres {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
   [DllImport("user32.dll")] static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attr, out RECT r, int size);
+  // Marges invisibles (bordures de redimensionnement de Windows 10/11) : écart entre le rectangle
+  // de la fenêtre et son cadre réellement visible. Renvoie gauche, haut, droite, bas.
+  public static int[] Marges(IntPtr h) {
+    RECT w, f;
+    if (!GetWindowRect(h, out w)) return new int[] {0, 0, 0, 0};
+    if (DwmGetWindowAttribute(h, 9, out f, Marshal.SizeOf(typeof(RECT))) != 0) return new int[] {0, 0, 0, 0};
+    return new int[] { f.Left - w.Left, f.Top - w.Top, w.Right - f.Right, w.Bottom - f.Bottom };
+  }
   public delegate bool EnumProc(IntPtr h, IntPtr p);
   [DllImport("user32.dll")] static extern bool EnumWindows(EnumProc cb, IntPtr p);
   public static IntPtr ParTitre(string titre) {
@@ -79,6 +90,12 @@ function Placer([IntPtr]$h, [int]$x, [int]$y, [int]$l, [int]$ht) {
   [void][Fenetres]::ShowWindow($h, 9)          # 9 = restaurer (sort du plein écran / de la réduction)
   Start-Sleep -Milliseconds 150
   [void][Fenetres]::MoveWindow($h, $x, $y, $l, $ht, $true)
+  Start-Sleep -Milliseconds 150
+  # On agrandit la fenêtre de ses bordures invisibles pour que les cadres visibles se touchent, sans espace.
+  $m = [Fenetres]::Marges($h)
+  if (($m[0] + $m[1] + $m[2] + $m[3]) -gt 0) {
+    [void][Fenetres]::MoveWindow($h, ($x - $m[0]), ($y - $m[1]), ($l + $m[0] + $m[2]), ($ht + $m[1] + $m[3]), $true)
+  }
 }
 
 # ---- 1. Claude ----
