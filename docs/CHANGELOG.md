@@ -511,5 +511,19 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   « Vous rejoignez le groupe en cours d'année » + « 4 sessions de rattrapage de 5 h » (20 h en ligne avec David).
 - `static/llms.txt` et registre des faits alignés.
 
+### 2026-12-21 — [RENTREE-2027-003]
+
+- Précisions du propriétaire :
+  - JPO de mars : le planning (probablement identique à celui de décembre) sera publié après la rentrée. D'ici là,
+    on réserve un atelier sans jour ni horaire (« Week-end des 20 & 21 mars, jour et horaire à venir » ; « En
+    semaine, avant le 20 mars, date et horaire à venir »), sur `jpo.html` et sur la landing `/jpo/` ; le jour et
+    l'horaire sont confirmés par email.
+  - JustPlayCasting : le mois offert concerne l'inscription à une formation complète (Acting, ou Scénario,
+    Réalisation & Direction d'acteurs), activation au choix. Page, FAQ et JSON-LD, title, description, bandeaux
+    de l'accueil et d'Inscription alignés.
+  - « MAC » n'apparaît plus nulle part sur le site : « Method Acting Center » en entier ; CTA « Je m'inscris à
+    Method Acting Center et j'active mon mois offert ».
+- Paiement échelonné : durée toujours inconnue, la mention reste « Paiement échelonné possible ».
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.

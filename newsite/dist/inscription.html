@@ -740,7 +740,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     <div class="pay-strip mt-l" data-reveal>
       <div><strong>Ouverts à tous, sans engagement</strong><br>Le stage intensif d&rsquo;hiver et le stage intensif de rattrapage se réservent seuls, sans vous engager sur l&rsquo;année.</div>
       <div><strong>Indisponible à ces dates&nbsp;?</strong><br>Votre rentrée de janvier reste possible&nbsp;: le rattrapage se fait alors en coaching privé ou lors d&rsquo;autres stages dans l&rsquo;année.</div>
-      <div><strong>Élève du Method Acting Center</strong><br>Profitez d&rsquo;<a href="justplaycasting.html">1&nbsp;mois de JustPlayCasting offert</a> pour postuler aux castings pendant votre formation.</div>
+      <div><strong>Formation complète&nbsp;: 1 mois de JustPlayCasting offert</strong><br>En vous inscrivant à une formation complète, <a href="justplaycasting.html">profitez d&rsquo;1&nbsp;mois de JustPlayCasting offert</a> pour postuler aux castings pendant votre formation.</div>
     </div>
   </div>
 </section>
@@ -1228,15 +1228,15 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
 
   /* ---- formulaire d'inscription JPO (ateliers + créneaux) ---- */
   /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
-     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     TODO(Rami) : planning non publié -> on réserve l'atelier, jour et horaire confirmés par email ;
      dates des cours de la semaine à confirmer. */
   var JPO_ATELIERS = [
-    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
-    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date confirmée par email)"] }
+    { id:"emotionnel", seg:"#E0261F", name:"Faire jaillir de vraies émotions", tech:"Acting · Travail Émotionnel",                 slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"scene",      seg:"#14120F", name:"Donner vie à un texte",            tech:"Acting · Travail de Scène",                   slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"srda",       seg:"#4A6FB5", name:"Écrire & réaliser vos films",      tech:"Scénario, Réalisation & Direction d'acteurs", slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"english",    seg:"#5F7A3A", name:"Jouer vrai, en anglais",           tech:"Acting in English",                           slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"amateur",    seg:"#6B655C", name:"Oser vous libérer",                tech:"Acting Amateur · cours de la semaine",        slots:["En semaine, avant le 20 mars (date et horaire à venir)"] },
+    { id:"impro",      seg:"#B8842E", name:"Inventer dans l'instant",          tech:"Improvisation · cours de la semaine",         slots:["En semaine, avant le 20 mars (date et horaire à venir)"] }
   ];
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function initJpo(){
@@ -1264,7 +1264,7 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier (avec son jour) avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), label=btn?btn.innerHTML:"";
       if(errBox) errBox.style.display="none";

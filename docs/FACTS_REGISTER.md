@@ -122,7 +122,8 @@ pas les mensualités annuelles. Ils ne sont publiés nulle part : le propriétai
 | Prix public | dès 19 € / mois (seul prix publiable) | Idem | Vérifié |
 | Lien autorisé | https://justplaycasting.fr uniquement ; le lien de remise ne doit jamais être publié | Idem | Règle |
 | Mode d'envoi de l'accès aux inscrits | [À VALIDER] | — | Non confirmé |
-| Qui y a droit exactement (formation annuelle seulement, ou aussi stages / ateliers ponctuels) | [À VALIDER] — la page dit « toute personne inscrite au Method Acting Center » | — | Non confirmé |
+| Qui y a droit | Toute personne qui s'inscrit à une formation complète (Acting, ou Scénario, Réalisation & Direction d'acteurs) ; l'activation est au choix de l'élève | Propriétaire, 2026-12-21 | Vérifié |
+| Appellation | Écrire « Method Acting Center » en entier, jamais « MAC », pour l'instant ; « je m'inscris à Method Acting Center » | Propriétaire, 2026-12-21 | Règle |
 
 ### Journées Portes Ouvertes
 
@@ -130,7 +131,7 @@ pas les mensualités annuelles. Ils ne sont publiés nulle part : le propriétai
 |---|---|---|---|---|
 | JPO décembre | 12 & 13 décembre 2026 | gratuit | Pages jpo, planning | Vérifié |
 | JPO décembre · horaires | Sam. 12 déc. : Travail émotionnel 13h–15h, Travail de scène 15h30–17h30, Scénario, Réalisation & Direction d'acteurs 18h–20h · Dim. 13 déc. : Travail émotionnel 13h–15h, Travail de scène 15h30–17h30, Acting in English 18h–20h · En semaine (intégration du cours hebdomadaire, comme un cours d'essai) : Acting Amateur mer. 9 déc. 19h30–22h30, Improvisation ven. 11 déc. 10h–13h · Screenwriting in English non proposé | gratuit | Propriétaire, message du 2026-10-17 | Vérifié |
-| JPO mars | Week-end des 20 & 21 mars 2027 (remplace « 19 au 21 mars ») · week-end : Travail émotionnel, Travail de scène, Acting in English, Scénario, Réalisation & Direction d'acteurs · semaine : Improvisation, Acting Amateur · horaires et dates des cours de la semaine [À VALIDER] | gratuit | Brief de Rami Ghorra, 2026-12-21 | Vérifié (dates du week-end) |
+| JPO mars | Week-end des 20 & 21 mars 2027 (remplace « 19 au 21 mars ») · horaires probablement identiques à décembre, planning publié après la rentrée de janvier ; réservation possible sans jour ni horaire (confirmés par email) · week-end : Travail émotionnel, Travail de scène, Acting in English, Scénario, Réalisation & Direction d'acteurs · semaine : Improvisation, Acting Amateur · horaires et dates des cours de la semaine [À VALIDER] | gratuit | Brief de Rami Ghorra, 2026-12-21 | Vérifié (dates du week-end) |
 | JPO mai | 28 au 30 mai 2027 | gratuit | Page planning, llms.txt | Vérifié |
 
 ### Modalités et niveaux des stages (brief du propriétaire du 2026-11-09)

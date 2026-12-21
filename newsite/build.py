@@ -59,8 +59,8 @@ PAGES = [
      "Stages week-end (Initiation à la Méthode, Approche d'une scène, Scénario & Réalisation, Acting Caméra) et stages intensifs pendant les vacances, à Paris."),
     ("inscription", "inscription.html", "Inscription — Method Acting Center Paris",
      "Inscription au Method Acting Center : rentrée décalée de janvier 2027 en Acting (2 880 €) ou Scénario · Réalisation (2 650 €), ou rentrée de septembre."),
-    ("justplaycasting", "justplaycasting.html", "JustPlayCasting : 1 mois offert pour les élèves du MAC",
-     "JustPlayCasting x Method Acting Center : 1 mois offert aux inscrits du MAC. L'agent IA qui postule aux castings pour vous, pendant votre formation."),
+    ("justplaycasting", "justplaycasting.html", "JustPlayCasting : 1 mois offert aux élèves de Method Acting Center",
+     "JustPlayCasting x Method Acting Center : 1 mois offert avec une formation complète. L'agent IA qui postule aux castings pour vous, pendant votre formation."),
 ]
 
 # URL publique de chaque page : URLs propres, sauf jpo.html et stages.html (dossiers homonymes = landings)
@@ -153,9 +153,9 @@ def jsonld(slug, out, title, desc):
         # Doit rester identique à la FAQ visible de pages/justplaycasting.html
         graph.append({"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": "C'est quoi, JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "Un agent d'intelligence artificielle qui repère les castings adaptés à votre profil et y postule pour vous, depuis votre boîte mail."}},
-            {"@type": "Question", "name": "Combien coûte JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement est proposé dès 19 € par mois. Avec le Method Acting Center, votre premier mois est offert."}},
-            {"@type": "Question", "name": "Qui a droit au mois offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute personne inscrite au Method Acting Center."}},
-            {"@type": "Question", "name": "Comment obtenir mon mois gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Inscrivez-vous au Method Acting Center : vous recevez ensuite votre accès avec le mois offert."}}]})
+            {"@type": "Question", "name": "Combien coûte JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement est proposé dès 19 € par mois. Avec une formation complète de Method Acting Center, votre premier mois est offert."}},
+            {"@type": "Question", "name": "Qui a droit au mois offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute personne qui s'inscrit à une formation complète de Method Acting Center : Acting, ou Scénario, Réalisation & Direction d'acteurs. Libre à vous d'en profiter."}},
+            {"@type": "Question", "name": "Comment obtenir mon mois gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Inscrivez-vous à une formation complète de Method Acting Center : vous recevez ensuite votre accès avec le mois offert."}}]})
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "JustPlayCasting", "item": url}]})

@@ -720,8 +720,8 @@
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 0; height: 0; opacity: 0">
 
           <div style="display: flex; flex-direction: column; gap: 12px">
-            <span style="font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6B655C">Vos ateliers &middot; choisissez votre jour</span>
-            <span style="font-size: 14px; line-height: 1.5; color: #6B655C">Horaires communiqu&eacute;s prochainement&nbsp;: nous vous confirmons le cr&eacute;neau par email.</span>
+            <span style="font-family: 'Oswald', sans-serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #6B655C">Vos ateliers &middot; r&eacute;servez d&egrave;s maintenant</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #6B655C">Le planning arrive prochainement&nbsp;: nous vous confirmerons le jour et l&rsquo;horaire de chaque atelier par email.</span>
             <div id="booking-list" style="display: flex; flex-direction: column; gap: 12px"></div>
             <div id="booking-recap" class="book-recap">Aucun atelier s&eacute;lectionn&eacute; pour l&rsquo;instant.</div>
           </div>
@@ -913,15 +913,15 @@
      Chaque atelier est réservable indépendamment ; plusieurs possibles.
      ============================================================ */
   /* JPO des 20 & 21 mars 2027 + deux cours de la semaine ouverts aux visiteurs (Acting Amateur, Improvisation).
-     TODO(Rami) : horaires non confirmés -> on réserve un jour, le créneau est confirmé par email ;
+     TODO(Rami) : planning non publié -> on réserve l'atelier, jour et horaire confirmés par email ;
      dates des cours de la semaine à confirmer. Couleurs = légende du planning. */
   var ATELIERS = [
-    { id:"emotionnel", color:"#E0261F", name:"Faire jaillir de vraies émotions", slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"scene",      color:"#14120F", name:"Donner vie à un texte",           slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"srda",       color:"#4A6FB5", name:"Écrire & réaliser vos films",     slots:["Samedi 20 mars","Dimanche 21 mars"] },
-    { id:"amateur",    color:"#6B655C", name:"Oser vous libérer",               slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
-    { id:"impro",      color:"#B8842E", name:"Gagner en spontanéité",           slots:["En semaine, avant le 20 mars (date confirmée par email)"] },
-    { id:"english",    color:"#5F7A3A", name:"Acting in English",               slots:["Samedi 20 mars","Dimanche 21 mars"] }
+    { id:"emotionnel", color:"#E0261F", name:"Faire jaillir de vraies émotions", slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"scene",      color:"#14120F", name:"Donner vie à un texte",           slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"srda",       color:"#4A6FB5", name:"Écrire & réaliser vos films",     slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] },
+    { id:"amateur",    color:"#6B655C", name:"Oser vous libérer",               slots:["En semaine, avant le 20 mars (date et horaire à venir)"] },
+    { id:"impro",      color:"#B8842E", name:"Gagner en spontanéité",           slots:["En semaine, avant le 20 mars (date et horaire à venir)"] },
+    { id:"english",    color:"#5F7A3A", name:"Acting in English",               slots:["Week-end des 20 & 21 mars (jour et horaire à venir)"] }
   ];
 
   var HERO_KEYS = ["hero_scene"];
@@ -1148,7 +1148,7 @@
     form.addEventListener("submit",function(e){
       e.preventDefault();
       var ch=chosen(), f=formations();
-      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier et son jour avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
+      if(!ch.length){ recap.className="book-recap warn"; recap.textContent="Choisissez au moins un atelier avant d’envoyer."; recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(conflicts(ch).length){ updateRecap(); recap.scrollIntoView({behavior:"smooth",block:"center"}); return; }
       if(!checkIdentity(form)) return;
       var btn=form.querySelector('button[type="submit"]'), btnLabel=btn?btn.innerHTML:"";
