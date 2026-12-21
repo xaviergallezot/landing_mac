@@ -532,5 +532,20 @@ après avoir écrit ses quatre livrables ; ils sont complets.
   n'est jamais publié.
 - Échelonnement : « probablement jusqu'en août », non confirmé, donc non affiché (TODO mis à jour).
 
+### 2026-12-21 — [RENTREE-2027-005]
+
+- Source : document « Update divers - décembre 2026 » du propriétaire.
+- Inscription, bloc Rentrée décalée :
+  - Acting : nouvel ordre des étapes (ateliers hebdomadaires dès la 1re semaine, puis stage d'hiver, puis stage
+    de rattrapage).
+  - Bouton « Voir les stages intensifs de janvier ».
+  - Carte « Rejoindre le Scénario et la Réalisation en janvier » : sessions de 5 h, 3 samedis par mois, + 1 atelier
+    d'acting par semaine pour la direction d'acteurs.
+- Stages : Acting Caméra (20 & 21 février 2027, seule session datée) passe en première position et en carte mise en
+  avant (`id="stage-camera"`).
+  - Le lien « Tester en stage » de la page Acting pointe désormais vers `#weekend`.
+- Photo JustPlayCasting : en attente du fichier en haute définition. La version reçue dans le chat fait 375 × 250 px,
+  trop petite pour le haut de page.
+
 Les entrées doivent être ajoutées au fur et à mesure.
 Ne pas réécrire l'historique pour donner une impression de succès.
