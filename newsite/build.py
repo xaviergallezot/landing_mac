@@ -58,7 +58,7 @@ PAGES = [
     ("stages",      "stages.html",      "Stages d'acting & de scénario — week-end et intensifs — Method Acting Center Paris",
      "Stages week-end (Initiation à la Méthode, Approche d'une scène, Scénario & Réalisation, Acting Caméra) et stages intensifs pendant les vacances, à Paris."),
     ("inscription", "inscription.html", "Inscription — Method Acting Center Paris",
-     "Demandez votre rendez-vous d'inscription : formations Acting (4 ans), Scénario · Réalisation & Direction d'acteurs (2 ans) et cours ponctuels. Rentrée de septembre ou rentrée décalée en janvier."),
+     "Inscription au Method Acting Center : rentrée décalée de janvier 2027 en Acting (2 880 €) ou Scénario · Réalisation (2 650 €), ou rentrée de septembre."),
     ("justplaycasting", "justplaycasting.html", "JustPlayCasting : 1 mois offert pour les élèves du MAC",
      "JustPlayCasting x Method Acting Center : 1 mois offert aux inscrits du MAC. L'agent IA qui postule aux castings pour vous, pendant votre formation."),
 ]
@@ -155,7 +155,7 @@ def jsonld(slug, out, title, desc):
             {"@type": "Question", "name": "C'est quoi, JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "Un agent d'intelligence artificielle qui repère les castings adaptés à votre profil et y postule pour vous, depuis votre boîte mail."}},
             {"@type": "Question", "name": "Combien coûte JustPlayCasting ?", "acceptedAnswer": {"@type": "Answer", "text": "L'abonnement est proposé dès 19 € par mois. Avec le Method Acting Center, votre premier mois est offert."}},
             {"@type": "Question", "name": "Qui a droit au mois offert ?", "acceptedAnswer": {"@type": "Answer", "text": "Toute personne inscrite au Method Acting Center."}},
-            {"@type": "Question", "name": "Comment obtenir mon mois gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Inscrivez-vous au Method Acting Center : l'équipe vous transmet ensuite votre accès avec le mois offert. Pas de code promo à chercher."}}]})
+            {"@type": "Question", "name": "Comment obtenir mon mois gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Inscrivez-vous au Method Acting Center : vous recevez ensuite votre accès avec le mois offert."}}]})
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "JustPlayCasting", "item": url}]})

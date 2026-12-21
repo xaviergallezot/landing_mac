@@ -29,7 +29,7 @@
    ============================================================ */
 
 :root{
-  --cream:#F7F4EE; --ink:#14120F; --ink2:#0B0A0A; --red:#E0261F;
+  --cream:#F7F4EE; --ink:#14120F; --ink2:#0B0A0A; --red:#E0261F; --red-text:#C41E18;
   --muted:#6B655C; --line:#EEE9DF; --card:#FFFFFF; --darkcard:#2B2622;
   --onlight:#3B362F; --ondark:#F4F1EC; --ondark-muted:#B7B0A6;
   --maxw:1200px; --radius:24px; --nav-h:76px;
@@ -106,21 +106,24 @@ p{ margin:0; }
 .nav-links .navlink:hover{ color:var(--red); }
 .nav-cta{ display:flex; align-items:center; gap:10px; }
 .nav-cta .btn{ padding:12px 20px; font-size:13px; letter-spacing:1.5px; }
-.nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px; }
+.nav-toggle{ display:none; background:none; border:none; cursor:pointer; padding:8px; min-width:44px; min-height:44px; }
 .nav-toggle span{ display:block; width:26px; height:2px; background:var(--ink); margin:5px 0; transition:.25s; }
 
-@media (max-width:960px){
+@media (max-width:999px){
   .nav-toggle{ display:block; }
   .nav-menu{ position:absolute; top:100%; left:0; right:0; background:var(--cream);
     border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:0;
-    padding:12px 24px 24px; display:none; box-shadow:0 24px 40px rgba(20,18,15,.1); }
+    padding:12px 24px 24px; display:none; box-shadow:0 24px 40px rgba(20,18,15,.1);
+    max-height:calc(100vh - var(--topbar-h, 120px)); max-height:calc(100dvh - var(--topbar-h, 120px)); overflow-y:auto; overscroll-behavior:contain; }
   .nav-menu.open{ display:flex; }
   .nav-links{ flex-direction:column; align-items:stretch; gap:0; }
   .nav-links .navlink{ padding:15px 0; border-bottom:1px solid var(--line); font-size:16px; }
   .nav-cta{ flex-direction:column; align-items:stretch; gap:12px; margin-top:18px; }
   .nav-cta .btn{ width:100%; padding:16px; font-size:14px; }
 }
-@media (min-width:961px){ .nav-menu{ display:flex !important; align-items:center; gap:26px; } }
+@media (min-width:1000px){ .nav-menu{ display:flex !important; align-items:center; gap:26px; } }
+/* menu à 6 entrées : version compacte sur les écrans intermédiaires */
+@media (min-width:1000px) and (max-width:1240px){ .nav-menu{ gap:16px !important; } .nav-links{ gap:14px; } .nav-links .navlink{ font-size:13px; letter-spacing:1px; } .brand{ font-size:16px; } }
 
 /* nav dropdown (Formations) */
 .navitem{ position:relative; }
@@ -133,7 +136,7 @@ p{ margin:0; }
   letter-spacing:1px; text-transform:uppercase; color:var(--ink); }
 .submenu a small{ display:block; font-family:'Archivo',sans-serif; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--muted); margin-top:3px; font-weight:400; }
 .submenu a:hover{ background:var(--cream); color:var(--red); }
-@media (max-width:960px){
+@media (max-width:999px){
   .submenu{ position:static; display:flex; box-shadow:none; border:none; border-radius:0; padding:0 0 0 16px; min-width:0; background:transparent; }
   .submenu a{ padding:14px 0; border-bottom:1px solid var(--line); border-radius:0; }
   .navitem > .navlink{ padding:15px 0; border-bottom:1px solid var(--line); display:block; }
@@ -161,7 +164,7 @@ p{ margin:0; }
 .card p{ color:var(--muted); font-size:16px; line-height:1.7; margin-top:14px; }
 .card--dark p{ color:var(--ondark-muted); }
 .tag{ display:inline-block; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:1.5px;
-  text-transform:uppercase; font-weight:600; color:var(--red); background:rgba(224,38,31,.08); padding:6px 12px; border-radius:999px; }
+  text-transform:uppercase; font-weight:600; color:var(--red-text); background:rgba(224,38,31,.08); padding:6px 12px; border-radius:999px; }
 
 /* ateliers JPO — segmentation par public (couleurs = légende du planning) */
 .atelier-group{ margin-top:56px; }
@@ -290,7 +293,7 @@ table.grid-table{ width:100%; border-collapse:collapse; min-width:560px; }
 .grid-table tr:last-child td{ border-bottom:none; }
 .grid-table td strong{ color:var(--ink); }
 .pill{ display:inline-block; font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:1px; text-transform:uppercase;
-  padding:4px 10px; border-radius:999px; background:rgba(224,38,31,.09); color:var(--red); }
+  padding:4px 10px; border-radius:999px; background:rgba(224,38,31,.09); color:var(--red-text); }
 
 /* ===== Forms ===== */
 .form{ background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:clamp(28px,4vw,44px);
@@ -905,12 +908,6 @@ a.rating-badge:hover{ border-color:var(--red); color:var(--ink); }
         <table class="grid-table">
           <thead><tr><th>Événement</th><th>Dates</th><th>Lieu</th><th></th></tr></thead>
           <tbody>
-            <tr>
-              <td><strong>Portes Ouvertes — Rentrée décalée de janvier 2027</strong></td>
-              <td>12 &amp; 13 décembre 2026</td>
-              <td>Method Acting Center, Paris 13ᵉ</td>
-              <td><a class="pill" href="jpo.html">Réserver</a></td>
-            </tr>
             <tr>
               <td><strong>Portes Ouvertes — Printemps</strong></td>
               <td>20 &amp; 21 mars 2027</td>
